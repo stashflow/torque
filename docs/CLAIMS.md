@@ -7,4 +7,9 @@ nothing beyond its row (A7.5, D3.1), and copy is screened by
 
 | Feature | Tier | Risk | Stage | claims_allowed |
 |---|---|---|---|---|
+| `clean-lane` | Safe | R2 | Draft | diagnostic_only |
+| `hybrid-steer` | Safe | R1 | Draft | diagnostic_only |
+| `power-steward` | Safe | R2 | Simulated | diagnostic_only |
+| `quiet-mode` | Safe | R1 | Simulated | diagnostic_only |
+| `rig-doctor` | Safe | R2 | Simulated | diagnostic_only |
 | `toy-refresh-fix` | Safe | R1 | Simulated | diagnostic_only |

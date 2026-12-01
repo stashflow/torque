@@ -1,0 +1,23 @@
+id: hybrid-steer
+name: Hybrid Steer
+tier: safe
+risk: R1
+matrix_refs: [25, 36]
+requires: []
+protected_title_policy: allowed
+extension_points: [probe, actuator]
+actuators: [process.cpu_sets]
+metrics: [lows, frame_time_variance]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/system.rs: D3.6 contract for process.cpu_sets"
+kill_switch: true
+lab_protocol: docs/lab/hybrid-steer.md
+status: draft
+exit_criteria:
+  draft: "spec reviewed; platform facts listed in UNVERIFIED.md"
+  simulated: "D3.6 contract suite passes in hwsim"
+  lab: "LAB receipts on the owner's hardware class"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

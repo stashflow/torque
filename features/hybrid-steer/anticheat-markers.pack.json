@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "pack_id": "anticheat.markers",
+  "pack_version": 1,
+  "description": "Anti-cheat markers for the protected-title classifier (A4). Over-matching is safe.",
+  "entries": [
+    {
+      "key": "anticheat.markers",
+      "value": {
+        "status": "unverified",
+        "value": [
+          "easyanticheat",
+          "battleye",
+          "beservice",
+          "vgc",
+          "vgk",
+          "riot vanguard",
+          "faceit",
+          "eac_launcher",
+          "xigncode",
+          "nprotect",
+          "gameguard",
+          "equ8",
+          "mhyprot",
+          "ricochet",
+          "javelin"
+        ]
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Directory, file and service name fragments associated with anti-cheat systems, from memory. A match can only classify a title as protected (fail closed); a missing marker never unlocks anything, because no match yields Unknown."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}

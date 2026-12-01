@@ -39,6 +39,13 @@ entry names the feature it gates; gated features stay disabled.
 | U-RAD-1 | Every `radar.*` threshold. The simulator pack holds placeholders (`assumption`, `unverified`). | LAB-RADAR-1. | Radar labels on real hardware. | open |
 | U-RAD-2 | The intervention hypothesis (render-scale reduction raises FPS when GPU-bound and not when CPU-bound or capped). Standard reasoning, but it is what LAB-RADAR-1 tests. | LAB-RADAR-1. | Calibration ground truth. | open |
 
+| U-SYS-1 | Memory channel count and rated vs configured speed (WMI `Win32_PhysicalMemory` fields). No probe written; Rig Doctor's memory checks are Undetermined until then. | Microsoft WMI class docs; LAB-0 output. | Rig Doctor memory findings. | open |
+| U-SYS-2 | `torque-system::windows_platform` (registry, power, display, services, processes, CPU sets): type-checked for Windows only; never built or run. | LAB-BUILD-1; LAB protocols in docs/lab/{rig-doctor,quiet-mode,power-steward}.md. | Every P2 actuator on real Windows. | open |
+| U-SYS-3 | Completeness of the Quiet Mode hard denylist (service short names from memory). Missing names are a gap; the policy keyword screen is a second layer. | Microsoft service documentation; owner's services.msc list. | Quiet Mode safety. | open |
+| U-SYS-4 | Access right needed by `GetProcessDefaultCpuSets` (code requests PROCESS_QUERY_LIMITED_INFORMATION). | Microsoft Learn page for the function. | Hybrid Steer snapshot. | open |
+| U-SYS-5 | Registry storage of GPU preference, MPO, HAGS, windowed-game optimizations: no official documentation found. | Further documentation search; owner decision on experiments. | Clean Lane toggles (refused while unverified). | open |
+| U-SYS-6 | Anti-cheat marker list (names from memory). Over-matching is safe; under-matching yields Unknown (still treated as protected). | Anti-cheat vendor docs; P8 per-anti-cheat review. | Protected-title classification precision. | open |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

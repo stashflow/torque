@@ -16,6 +16,7 @@ torque-policy.workspace = true
 torque-feature.workspace = true
 torque-rules.workspace = true
 torque-telemetry.workspace = true
+torque-system.workspace = true
 
 [dev-dependencies]
 torque-radar.workspace = true

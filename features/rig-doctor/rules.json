@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "pack_id": "rig-doctor",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "rig.display.refresh_below_max",
+      "feature_id": "rig-doctor",
+      "condition": "display.refresh_hz < display.max_refresh_hz_at_resolution",
+      "finding": {"severity": "advisory", "why_key": "finding.rig.refresh_below_max",
+                  "evidence": ["display.refresh_hz", "display.max_refresh_hz_at_resolution"], "claims_allowed": ["diagnostic_only"]},
+      "action": {"kind": "advise", "advice_key": "advice.rig.set_max_refresh"}
+    },
+    {
+      "id": "rig.power.saver_on_ac",
+      "feature_id": "rig-doctor",
+      "condition": "power.scheme == \"power_saver\" && power.on_ac",
+      "finding": {"severity": "advisory", "why_key": "finding.rig.power_saver_on_ac",
+                  "evidence": ["power.scheme", "power.on_ac"], "claims_allowed": ["diagnostic_only"]},
+      "action": {"kind": "advise", "advice_key": "advice.rig.balanced_on_ac"}
+    },
+    {
+      "id": "rig.power.on_battery",
+      "feature_id": "rig-doctor",
+      "condition": "!power.on_ac",
+      "finding": {"severity": "info", "why_key": "finding.rig.on_battery",
+                  "evidence": ["power.on_ac"], "claims_allowed": ["diagnostic_only"]},
+      "action": {"kind": "advise", "advice_key": "advice.rig.plug_in"}
+    },
+    {
+      "id": "rig.memory.single_channel",
+      "feature_id": "rig-doctor",
+      "condition": "memory.channels == 1",
+      "finding": {"severity": "warning", "why_key": "finding.rig.single_channel_memory",
+                  "evidence": ["memory.channels"], "claims_allowed": ["diagnostic_only"]},
+      "action": {"kind": "advise", "advice_key": "advice.rig.memory_dual_channel_hardware"}
+    },
+    {
+      "id": "rig.memory.below_rated",
+      "feature_id": "rig-doctor",
+      "condition": "memory.configured_mts < memory.rated_mts",
+      "finding": {"severity": "advisory", "why_key": "finding.rig.memory_below_rated",
+                  "evidence": ["memory.configured_mts", "memory.rated_mts"], "claims_allowed": ["diagnostic_only"]},
+      "action": {"kind": "advise", "advice_key": "advice.rig.memory_profile_bios_guidance"}
+    }
+  ]
+}

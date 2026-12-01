@@ -1,0 +1,23 @@
+id: rig-doctor
+name: Rig Doctor
+tier: safe
+risk: R2
+matrix_refs: [2, 27]
+requires: []
+protected_title_policy: allowed
+extension_points: [probe, analyzer, advisor, actuator, rule_pack]
+actuators: [display.refresh, power.plan]
+metrics: [findings_count, fixes_applied]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/system.rs: D3.6 contract for display.refresh, power.plan"
+kill_switch: true
+lab_protocol: docs/lab/rig-doctor.md
+status: simulated
+exit_criteria:
+  draft: "spec reviewed; platform facts listed in UNVERIFIED.md"
+  simulated: "D3.6 contract suite passes in hwsim"
+  lab: "LAB receipts on the owner's hardware class"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

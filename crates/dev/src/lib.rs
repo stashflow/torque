@@ -14,7 +14,14 @@ use torque_rules::{Limits, RulePack};
 /// Every actuator id the service registers in this build. `check` refuses
 /// manifests and rule packs naming anything else. Keep in sync with the
 /// service's registry (P2 adds real actuators here).
-pub const KNOWN_ACTUATORS: &[&str] = &["sim.setting"];
+pub const KNOWN_ACTUATORS: &[&str] = &[
+    "sim.setting",
+    "registry.value",
+    "power.plan",
+    "display.refresh",
+    "service.quiesce",
+    "process.cpu_sets",
+];
 
 pub fn known_actuators() -> BTreeSet<String> {
     KNOWN_ACTUATORS.iter().map(|s| (*s).to_owned()).collect()

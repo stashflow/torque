@@ -18,6 +18,7 @@ members = [
     "crates/dev",
     "crates/telemetry",
     "crates/radar",
+    "crates/system",
 ]
 
 [workspace.package]
@@ -40,6 +41,13 @@ serde_yaml_ng = "=0.10.0"
 windows = { version = "=0.101.0", features = [
     "Win32_Foundation",
     "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_System_SystemServices",
     "Win32_System_Power",
     "Win32_System_SystemInformation",
     "Win32_System_Threading",
@@ -60,6 +68,7 @@ torque-feature = { path = "crates/feature" }
 torque-contract = { path = "crates/contract" }
 torque-telemetry = { path = "crates/telemetry" }
 torque-radar = { path = "crates/radar" }
+torque-system = { path = "crates/system" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

@@ -321,9 +321,13 @@ fn protected_title<W: ContractWorld>(
         let r = h.apply(req, Some(title));
         match (expected_ok, &r) {
             (true, Ok(ApplyOutcome::Applied { .. })) => {}
-            (false, Err(EngineError::TierDenied(_))) => {
+            // An actuator may be stricter than the tier gate (e.g. Hybrid
+            // Steer refuses anything not positively classified unprotected),
+            // as long as the refusal changes nothing.
+            (true, Err(EngineError::Precondition(_)))
+            | (false, Err(EngineError::TierDenied(_))) => {
                 ensure(h.world.observe() == before, || {
-                    "denied change altered state".into()
+                    "refused change altered state".into()
                 })?;
             }
             _ => {

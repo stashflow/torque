@@ -1,0 +1,23 @@
+id: quiet-mode
+name: Quiet Mode
+tier: safe
+risk: R1
+matrix_refs: [8, 13]
+requires: []
+protected_title_policy: allowed
+extension_points: [probe, actuator, advisor]
+actuators: [service.quiesce]
+metrics: [per_process_attributed_cost, frame_time_variance]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/system.rs: D3.6 contract for service.quiesce"
+kill_switch: true
+lab_protocol: docs/lab/quiet-mode.md
+status: simulated
+exit_criteria:
+  draft: "spec reviewed; platform facts listed in UNVERIFIED.md"
+  simulated: "D3.6 contract suite passes in hwsim"
+  lab: "LAB receipts on the owner's hardware class"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

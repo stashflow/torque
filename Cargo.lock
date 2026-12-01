@@ -698,6 +698,7 @@ dependencies = [
  "torque-radar",
  "torque-rules",
  "torque-signing",
+ "torque-system",
  "torque-telemetry",
 ]
 
@@ -795,6 +796,21 @@ dependencies = [
  "proptest",
  "serde",
  "thiserror",
+]
+
+[[package]]
+name = "torque-system"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-actuator",
+ "torque-capability",
+ "torque-policy",
+ "torque-profiles",
+ "torque-rules",
+ "windows",
 ]
 
 [[package]]

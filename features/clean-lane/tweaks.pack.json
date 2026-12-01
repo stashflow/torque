@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "pack_id": "system.tweaks",
+  "pack_version": 1,
+  "description": "Registry tweak catalog for Clean Lane. Every entry is unverified: P2 research found no official Microsoft documentation of these registry values, so the registry actuator refuses them. They exist so the UI can show them as advisory and LAB/A-B work can evaluate them.",
+  "entries": [
+    {
+      "key": "tweak.clean_lane.mpo_disable",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "key": {
+            "hive": "HKLM",
+            "path": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+            "value_name": "OverlayTestMode"
+          },
+          "value": {
+            "type": "dword",
+            "data": 5
+          },
+          "requires_reboot": true,
+          "feature": "clean-lane",
+          "hypothesis": "Disabling multiplane overlay may change flicker or present-path behavior on some systems; A/B Proof decides."
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "No official Microsoft documentation found in P2 research (the KB cited in the master prompt research was a different article)."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "tweak.clean_lane.hags_on",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "key": {
+            "hive": "HKLM",
+            "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+            "value_name": "HwSchMode"
+          },
+          "value": {
+            "type": "dword",
+            "data": 2
+          },
+          "requires_reboot": true,
+          "feature": "clean-lane",
+          "hypothesis": "Hardware-accelerated GPU scheduling on; Microsoft's 2020 DirectX blog documents the Settings toggle, not this registry value."
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Registry storage undocumented; value meanings from community sources only."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "tweak.clean_lane.hags_off",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "key": {
+            "hive": "HKLM",
+            "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+            "value_name": "HwSchMode"
+          },
+          "value": {
+            "type": "dword",
+            "data": 1
+          },
+          "requires_reboot": true,
+          "feature": "clean-lane",
+          "hypothesis": "Hardware-accelerated GPU scheduling off."
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Registry storage undocumented."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "tweak.clean_lane.windowed_optimizations_on",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "key": {
+            "hive": "HKCU",
+            "path": "Software\\Microsoft\\DirectX\\UserGpuPreferences",
+            "value_name": "DirectXUserGlobalSettings"
+          },
+          "value": {
+            "type": "string",
+            "data": "SwapEffectUpgradeEnable=1;"
+          },
+          "requires_reboot": false,
+          "feature": "clean-lane",
+          "hypothesis": "Optimizations for windowed games on (flip-model upgrade for legacy blt presentation)."
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "No official documentation of this storage found in P2 research; writing it would also overwrite other settings in the same string."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}
