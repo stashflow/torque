@@ -1,4 +1,4 @@
-# Architecture (as built through P0)
+# Architecture (as built through P0B)
 
 ```
 crates/
@@ -9,6 +9,16 @@ crates/
   hwsim       simulated machine + toy R1 actuator + contract tests
   profiles    profile-pack schema, Ed25519 verify-then-parse, monotonic store
   api         local API schema (JSON-RPC types, events, versioning)
+  policy      Do-No-Harm Never-list engine + closed claims vocabulary + copy screen
+  signing     domain-separated Ed25519 detached signatures (packs, rules, kill switch)
+  killswitch  signed, monotonic per-feature kill switch (can only reduce behavior)
+  rules       sandboxed rule-pack language: parser, evaluator, limits, packs
+  feature     manifests (feature.yaml), validator, promotion, gates, extension traits
+  contract    reusable D3.6 contract suite (test support, never shipped)
+  footprint   footprint-budget harness (Linux backend; Windows is U-FP-1)
+  dev         torque-dev CLI: new-feature, check, claims
+features/     feature manifests, rule packs (toy-refresh-fix = simulator fixture)
+budgets/      footprint budgets (all unset until the pilot)
 native/bench  C++20 bench-rig scene model (pure); renderers are P3
 cloud/        TypeScript: profile-pack signer (mirror of crates/profiles)
 fixtures/     cross-language test vectors
@@ -23,7 +33,8 @@ are leaves; `actuator` → `journal` + `capability`; `hwsim` → `actuator` +
 ## The change path (A6)
 
 `Engine::apply_change`: open session? → not in Safe Mode → tier gate →
-capabilities → not quarantined → actuator preconditions → snapshot → if
+capabilities → not quarantined → has a ledger `why_key` → actuator
+`describe()` → **Never-list policy** → actuator preconditions → snapshot → if
 already in state, stop (idempotent, nothing journaled) → **durable
 `txn_begin` (prior + intended state)** → apply → `txn_applied` → verify →
 `txn_verified`. A failed apply reverts; a failed verify reverts and
@@ -45,4 +56,12 @@ by the property test in `crates/hwsim/tests/contract.rs`).
   P0 scale; needs a checkpoint design before GA.
 * Head-hash anchoring against trailing-record deletion (U-JRN-3, P2 threat
   model).
-* Never-list policy engine, manifest validator, rule packs (P0B).
+* A real service process that wires features, probes, the kill switch and
+  the engine together (P2 builds the first real actuators).
+
+## Feature Factory flow (P0B)
+
+`Probe` → facts → `RulePackAnalyzer` (signed rule pack) → findings +
+proposals → `Engine::apply_change` (policy, journal, verify) → Change Ledger.
+`decide()` combines the manifest stage, runtime mode, capability/verification
+gate and kill switch into Run / AdvisoryOnly / Off.

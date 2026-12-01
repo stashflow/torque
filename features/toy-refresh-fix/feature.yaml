@@ -1,0 +1,25 @@
+# TOY feature for the simulator only. It exists to prove the Feature Factory
+# end to end (manifest -> probe -> rule pack -> proposal -> journaled actuator
+# -> ledger -> undo). It acts only on simulated state and never ships.
+id: toy-refresh-fix
+name: "TOY: refresh rate below maximum (simulator only)"
+tier: safe
+risk: R1
+matrix_refs: [7]
+requires: [vrr_display]
+protected_title_policy: allowed
+extension_points: [probe, analyzer, actuator, rule_pack]
+actuators: [sim.setting]
+metrics: [display_refresh_hz]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/factory.rs: D3.6 actuator and rule-pack contracts; revert restores identical simulated state"
+kill_switch: true
+lab_protocol: docs/lab/toy-refresh-fix.md
+status: simulated
+exit_criteria:
+  simulated: "Never leaves the simulator: this is a test fixture, not a product feature."
+  lab: "Not applicable (toy)."
+  beta: "Not applicable (toy)."
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

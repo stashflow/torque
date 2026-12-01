@@ -1,0 +1,14 @@
+# Two-person review (D1.3, D3.4) for supply-chain and safety-critical paths.
+# UNKNOWN: the reviewer handle(s). Replace OWNER below with a GitHub user
+# (@name) or team (@org/team) and uncomment; then enable "Require review from
+# Code Owners" in branch protection (owner action, docs/RELEASE_GATES.md).
+#
+# /third_party/              OWNER
+# /THIRD_PARTY.md            OWNER
+# /deny.toml                 OWNER
+# /tools/                    OWNER
+# /.github/                  OWNER
+# /docs/EGRESS_ALLOWLIST.md  OWNER
+# /crates/policy/            OWNER
+# /crates/signing/           OWNER
+# /crates/journal/           OWNER

@@ -426,6 +426,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "ryu"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f"
+
+[[package]]
 name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -472,6 +478,19 @@ dependencies = [
  "serde",
  "serde_core",
  "zmij",
+]
+
+[[package]]
+name = "serde_yaml_ng"
+version = "0.10.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7b4db627b98b36d4203a7b458cf3573730f2bb591b28871d916dfa9efabfd41f"
+dependencies = [
+ "indexmap",
+ "itoa",
+ "ryu",
+ "serde",
+ "unsafe-libyaml",
 ]
 
 [[package]]
@@ -591,6 +610,7 @@ dependencies = [
  "thiserror",
  "torque-capability",
  "torque-journal",
+ "torque-policy",
 ]
 
 [[package]]
@@ -611,15 +631,71 @@ dependencies = [
 ]
 
 [[package]]
-name = "torque-hwsim"
+name = "torque-contract"
 version = "0.0.1"
 dependencies = [
- "proptest",
- "serde",
  "serde_json",
  "torque-actuator",
  "torque-capability",
  "torque-journal",
+ "torque-policy",
+ "torque-rules",
+]
+
+[[package]]
+name = "torque-dev"
+version = "0.0.1"
+dependencies = [
+ "serde_json",
+ "tempfile",
+ "torque-feature",
+ "torque-policy",
+ "torque-rules",
+]
+
+[[package]]
+name = "torque-feature"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "thiserror",
+ "torque-api",
+ "torque-capability",
+ "torque-killswitch",
+ "torque-policy",
+ "torque-rules",
+]
+
+[[package]]
+name = "torque-footprint"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "torque-hwsim"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "proptest",
+ "serde",
+ "serde_json",
+ "torque-actuator",
+ "torque-api",
+ "torque-capability",
+ "torque-contract",
+ "torque-feature",
+ "torque-journal",
+ "torque-killswitch",
+ "torque-policy",
+ "torque-rules",
+ "torque-signing",
 ]
 
 [[package]]
@@ -636,6 +712,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-killswitch"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-signing",
+]
+
+[[package]]
+name = "torque-policy"
+version = "0.0.1"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "torque-profiles"
 version = "0.0.1"
 dependencies = [
@@ -644,6 +743,31 @@ dependencies = [
  "proptest",
  "serde",
  "serde_json",
+ "thiserror",
+ "torque-signing",
+]
+
+[[package]]
+name = "torque-rules"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-policy",
+ "torque-signing",
+]
+
+[[package]]
+name = "torque-signing"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "serde",
  "sha2",
  "thiserror",
 ]
@@ -674,6 +798,12 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+
+[[package]]
+name = "unsafe-libyaml"
+version = "0.2.11"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861"
 
 [[package]]
 name = "wait-timeout"

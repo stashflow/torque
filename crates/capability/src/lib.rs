@@ -114,7 +114,15 @@ pub struct CapabilityMap {
     pub npu_present: Fact<bool>,
     pub etw_present_events: Fact<bool>,
     pub on_battery: Fact<bool>,
+    /// Availability of named OS facilities (e.g. `fs_enumerate`,
+    /// `shell_recycle_api`), keyed by the names in `KNOWN_PLATFORM_APIS`.
+    #[serde(default)]
+    pub platform_apis: BTreeMap<String, Fact<bool>>,
 }
+
+/// Platform-API capability names a feature manifest may require. Each is
+/// probed at startup; an unprobed name is Unknown and fails closed.
+pub const KNOWN_PLATFORM_APIS: &[&str] = &["fs_enumerate", "shell_recycle_api"];
 
 /// What a feature may require. Each maps to one decision over the map.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -132,6 +140,34 @@ pub enum Capability {
     StackedCacheCpu,
     GraphicsApi(GraphicsApi),
     EtwPresentEvents,
+    PlatformApi(String),
+}
+
+impl Capability {
+    /// Parses the manifest spelling (`requires:` entries in feature.yaml).
+    pub fn from_manifest_name(name: &str) -> Option<Self> {
+        Some(match name {
+            "gpu_amd" => Self::GpuVendorPresent(GpuVendor::Amd),
+            "gpu_nvidia" => Self::GpuVendorPresent(GpuVendor::Nvidia),
+            "gpu_intel" => Self::GpuVendorPresent(GpuVendor::Intel),
+            "cpu_amd" => Self::CpuVendor(CpuVendor::Amd),
+            "cpu_intel" => Self::CpuVendor(CpuVendor::Intel),
+            "integrated_gpu" => Self::IntegratedGpuPresent,
+            "multiple_gpus" => Self::MultipleGpus,
+            "resizable_bar" => Self::ResizableBarEnabled,
+            "vrr_display" => Self::VrrDisplay,
+            "npu" => Self::Npu,
+            "hybrid_cpu" => Self::HybridCpu,
+            "multi_ccd_cpu" => Self::MultiCcdCpu,
+            "stacked_cache_cpu" => Self::StackedCacheCpu,
+            "d3d11" => Self::GraphicsApi(GraphicsApi::D3d11),
+            "d3d12" => Self::GraphicsApi(GraphicsApi::D3d12),
+            "vulkan" => Self::GraphicsApi(GraphicsApi::Vulkan),
+            "etw_present_events" => Self::EtwPresentEvents,
+            other if KNOWN_PLATFORM_APIS.contains(&other) => Self::PlatformApi(other.to_owned()),
+            _ => return None,
+        })
+    }
 }
 
 /// Why a requirement is unmet. Stable codes for the UI and logs.
@@ -223,6 +259,12 @@ impl CapabilityMap {
                 }),
             },
             Capability::EtwPresentEvents => bool_fact(&self.etw_present_events),
+            Capability::PlatformApi(name) => match self.platform_apis.get(name) {
+                Some(f) => bool_fact(f),
+                None => Err(UnmetReason::Unknown {
+                    detail: format!("platform api {name} not probed"),
+                }),
+            },
         }
     }
 

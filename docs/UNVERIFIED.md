@@ -17,6 +17,15 @@ entry names the feature it gates; gated features stay disabled.
 | U-MSVC-1 | The C++ bench model compiles under MSVC with `/W4 /WX /permissive-`. Compiled only with g++ 13.3 here. | LAB-BUILD-1. | Windows build of `native/`. | open |
 | U-WIN-1 | The Rust workspace compiles and all tests pass on Windows (x86_64-pc-windows-msvc). Compiled and tested only on Linux here. | LAB-BUILD-1. | Every Rust component on the target OS. | open |
 
+| U-POL-1 | Completeness of `PROTECTED_KEYWORDS` in `crates/policy` (registry/file/process keywords for security products, Windows Update, UAC, VBS/HVCI, boot configuration, hosts file, anti-cheat, system-critical processes). Entries are from memory; over-matching is safe, but a *missing* keyword is a gap. The categorical Never-list classes are the primary protection; the keyword screen is defense in depth. | Microsoft docs for each protected area; anti-cheat vendor docs; P2 threat model. | Policy coverage of free-form targets (all actuators). | open |
+| U-FP-1 | Windows process-sampling backend for the footprint harness. Not written. Candidate APIs (names from memory, unchecked): process times, memory counters and I/O counters queries. | Microsoft docs for the process status / process times APIs. | Every footprint budget check on the real product (D1.5); only the Linux backend exists. | open |
+| U-FP-2 | `/proc/<pid>/schedstat` first field as cumulative on-CPU time in ns. Observed here (0.5 s busy loop read 501743299) but kernel documentation not checked; may be absent on kernels without schedstats. | Linux kernel `Documentation/scheduler/sched-stats.rst`. | Linux footprint sampling (dev/CI only). | open |
+| U-SBOM-1 | CycloneDX 1.5 conformance of `tools/sbom.py` output. Validated once in P0B against the official `bom-1.5.schema.json` (fetched from the CycloneDX specification repository): 0 errors. Not re-validated in CI. | Add schema validation to CI with a vendored, license-checked schema. | SBOM gate. | partially verified |
+| U-REL-1 | Name and requirements of the current Microsoft code-signing service and EV/OV certificate options. | Microsoft code-signing docs. | Release signing (P8). | open |
+| U-REL-2 | Choice of build-provenance framework for D1.9. | Framework docs. | Signer accepting only CI-provenanced artifacts (P8). | open |
+| U-CI-2 | `cargo install --locked cargo-deny@0.22.2` on GitHub runners, and `npm audit` registry access in CI. Both ran in this container. | First CI run. | CI supply-chain job. | open |
+| U-OWN-1 | GitHub handle(s) for CODEOWNERS (user vs organization team syntax). | Owner. | Two-person review gate. | open (owner) |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

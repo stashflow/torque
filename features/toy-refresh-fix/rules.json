@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "pack_id": "toy-refresh-fix",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "toy.refresh_below_max",
+      "feature_id": "toy-refresh-fix",
+      "condition": "display.refresh_hz < display.max_refresh_hz && display.max_refresh_hz == 144",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.toy.refresh_below_max",
+        "evidence": ["display.refresh_hz", "display.max_refresh_hz"],
+        "claims_allowed": ["diagnostic_only"]
+      },
+      "action": {
+        "kind": "propose_change",
+        "actuator_id": "sim.setting",
+        "target": "display/refresh_hz",
+        "intended": {"present": true, "value": 144},
+        "why_key": "ledger.toy.refresh_to_max"
+      }
+    },
+    {
+      "id": "toy.refresh_unreadable",
+      "feature_id": "toy-refresh-fix",
+      "condition": "!known(display.refresh_hz)",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.toy.refresh_unreadable",
+        "evidence": ["display.refresh_hz"],
+        "claims_allowed": ["diagnostic_only"]
+      },
+      "action": {"kind": "advise", "advice_key": "advice.toy.check_display_driver"}
+    }
+  ]
+}

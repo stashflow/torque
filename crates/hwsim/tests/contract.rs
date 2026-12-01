@@ -49,6 +49,7 @@ fn req(key: &str, value: serde_json::Value) -> ChangeRequest {
         actuator_id: SimSettingActuator::ID.into(),
         target: Target(key.into()),
         intended: SimSettingActuator::present(value),
+        why_key: "test.why".into(),
     }
 }
 
@@ -325,12 +326,31 @@ fn unregistered_actuator_during_recovery_is_reported_not_ignored() {
 }
 
 #[test]
-fn denylisted_key_is_refused_before_journaling() {
+fn never_list_action_is_refused_by_the_policy_engine_before_journaling() {
     let mut r = rig();
+    let before = r.sim.snapshot_system();
     let n = r.engine.journal().records().len();
-    let err = apply(&mut r, &req("security/realtime_protection", json!(false))).unwrap_err();
-    assert!(matches!(err, EngineError::Precondition(_)));
+    for key in [
+        "security/realtime_protection",
+        "boot/testsigning",
+        "update/pause",
+    ] {
+        let err = apply(&mut r, &req(key, json!(false))).unwrap_err();
+        assert!(
+            matches!(err, EngineError::PolicyViolation(_)),
+            "{key}: {err:?}"
+        );
+    }
     assert_eq!(r.engine.journal().records().len(), n);
+    assert_eq!(r.sim.snapshot_system(), before);
+}
+
+#[test]
+fn change_without_a_ledger_reason_is_refused() {
+    let mut r = rig();
+    let mut q = req("power/plan", json!("x"));
+    q.why_key = " ".into();
+    assert!(matches!(apply(&mut r, &q), Err(EngineError::MissingWhy)));
 }
 
 #[test]
@@ -383,6 +403,23 @@ impl Actuator for TierProbe {
     fn required_capabilities(&self) -> Vec<Capability> {
         self.requires.clone()
     }
+    fn describe(
+        &self,
+        _: &Target,
+        _: &StateSnapshot,
+    ) -> Result<torque_policy::ActionDescriptor, ActuatorError> {
+        let class = if self.tier == Tier::Overlay {
+            torque_policy::ActionClass::OverlayWindow
+        } else {
+            torque_policy::ActionClass::Simulated {
+                key: "probe".into(),
+            }
+        };
+        Ok(torque_policy::ActionDescriptor {
+            class,
+            reversible: true,
+        })
+    }
     fn preconditions(
         &self,
         _: &Target,
@@ -432,6 +469,7 @@ fn probe_result(
             actuator_id: "test.tier_probe".into(),
             target: Target("t".into()),
             intended: StateSnapshot(json!(true)),
+            why_key: "test.why".into(),
         },
         &ctx,
     )

@@ -1,0 +1,8 @@
+{
+  "name": "torque-service idle (no game running)",
+  "provenance": "UNSET: numeric targets come from the pilot measurement (D1.5, F5); none has been run.",
+  "cpu_percent_of_core": {"status": "unset"},
+  "peak_rss_bytes": {"status": "unset"},
+  "io_bytes_per_min": {"status": "unset"},
+  "wakeups_per_min": {"status": "unset"}
+}

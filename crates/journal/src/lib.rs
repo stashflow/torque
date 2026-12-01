@@ -15,6 +15,7 @@
 //!   for the threat model (P2, docs/THREATS.md).
 //! * Replay is a pure fold ([`replay`]) from records to [`JournalState`].
 
+pub mod ledger;
 mod record;
 mod replay;
 mod storage;

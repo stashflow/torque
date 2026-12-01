@@ -12,6 +12,7 @@ use torque_actuator::{
 use torque_capability::{
     CapabilityMap, CpuInfo, CpuVendor, Fact, FactSource, GpuInfo, GpuVendor, GraphicsApi,
 };
+use torque_policy::{ActionClass, ActionDescriptor};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -226,6 +227,10 @@ impl SimSystem {
             npu_present: sim(false),
             etw_present_events: sim(true),
             on_battery: sim(self.on_battery),
+            platform_apis: torque_capability::KNOWN_PLATFORM_APIS
+                .iter()
+                .map(|n| ((*n).to_owned(), sim(true)))
+                .collect(),
         }
     }
 
@@ -263,9 +268,10 @@ impl SimHandle {
     }
 }
 
-/// Settings-key prefixes no actuator may touch (stand-in for the real
-/// security/system-critical denylist, which is P2 work).
-pub const SIM_DENYLIST_PREFIXES: &[&str] = &["security/", "boot/"];
+/// Simulated keys under these prefixes stand for real protected areas, so the
+/// toy actuator describes them with the matching forbidden policy class and
+/// the policy engine (not the actuator) refuses them.
+pub const SIM_PROTECTED_PREFIXES: &[&str] = &["security/", "boot/", "update/"];
 
 /// Toy R1 actuator over the simulated settings store. State encoding:
 /// `{"present": false}` or `{"present": true, "value": <scalar>}`, so "absent"
@@ -345,16 +351,38 @@ impl Actuator for SimSettingActuator {
         Vec::new()
     }
 
+    fn describe(
+        &self,
+        target: &Target,
+        _intended: &StateSnapshot,
+    ) -> Result<ActionDescriptor, ActuatorError> {
+        let key = valid_key(target)?;
+        let class = if key.starts_with("security/") {
+            ActionClass::SecurityProtectionChange {
+                what: key.to_owned(),
+            }
+        } else if key.starts_with("boot/") {
+            ActionClass::BootConfigurationChange
+        } else if key.starts_with("update/") {
+            ActionClass::WindowsUpdateChange
+        } else {
+            ActionClass::Simulated {
+                key: key.to_owned(),
+            }
+        };
+        Ok(ActionDescriptor {
+            class,
+            reversible: true,
+        })
+    }
+
     fn preconditions(
         &self,
         target: &Target,
         intended: &StateSnapshot,
         _ctx: &ActuationContext<'_>,
     ) -> Result<(), String> {
-        let key = valid_key(target).map_err(|e| e.to_string())?;
-        if let Some(p) = SIM_DENYLIST_PREFIXES.iter().find(|p| key.starts_with(*p)) {
-            return Err(format!("key {key:?} is under denylisted prefix {p:?}"));
-        }
+        valid_key(target).map_err(|e| e.to_string())?;
         Self::decode(intended)
             .map(|_| ())
             .map_err(|e| e.to_string())
@@ -398,5 +426,53 @@ impl Actuator for SimSettingActuator {
         }
         self.write(key, value);
         Ok(())
+    }
+}
+
+/// Probe over the simulated settings store, publishing display facts. Keys
+/// that are absent or not numeric are published as `Unknown`, never as 0.
+#[derive(Debug, Clone)]
+pub struct SimDisplayProbe {
+    sim: SimHandle,
+}
+
+impl SimDisplayProbe {
+    pub fn new(sim: SimHandle) -> Self {
+        Self { sim }
+    }
+}
+
+impl torque_feature::Probe for SimDisplayProbe {
+    fn id(&self) -> &'static str {
+        "sim.display"
+    }
+
+    fn required_capabilities(&self) -> Vec<torque_capability::Capability> {
+        Vec::new()
+    }
+
+    fn safe_while_gaming(&self) -> bool {
+        true
+    }
+
+    fn provides(&self) -> Vec<String> {
+        vec!["display.refresh_hz".into(), "display.max_refresh_hz".into()]
+    }
+
+    fn collect(
+        &mut self,
+    ) -> Result<Vec<(String, torque_rules::FactValue)>, torque_feature::ProbeError> {
+        let sys = self.sim.lock();
+        let read = |k: &str| match sys.settings.get(k).and_then(Value::as_f64) {
+            Some(v) if v.is_finite() => torque_rules::FactValue::Number(v),
+            _ => torque_rules::FactValue::Unknown,
+        };
+        Ok(vec![
+            ("display.refresh_hz".into(), read("display/refresh_hz")),
+            (
+                "display.max_refresh_hz".into(),
+                read("display/max_refresh_hz"),
+            ),
+        ])
     }
 }

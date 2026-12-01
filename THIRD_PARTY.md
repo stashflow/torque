@@ -21,6 +21,7 @@ P0B work.
 | `ed25519-dalek` | 3.0.0 | Ed25519 verification of profile packs | BSD-3-Clause | declared; LICENSE opened, BSD-3-Clause text | LINK | yes |
 | `hex` | 0.4.3 | Hex encoding | MIT OR Apache-2.0 | declared; both license files present | LINK | yes |
 | `thiserror` | 2.0.21 | Error derive macros | MIT OR Apache-2.0 | declared; both license files present | LINK | yes |
+| `serde_yaml_ng` | 0.10.0 | Parses bundled `feature.yaml` manifests (never remote data) | MIT | declared; LICENSE opened, MIT text | LINK | yes |
 | `proptest` | 1.12.0 | Property tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 | `tempfile` | 3.27.0 | Temp dirs in tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 
@@ -28,7 +29,16 @@ Notable transitive packages: `curve25519-dalek` 5.1.0 (BSD-3-Clause; LICENSE
 opened), `subtle` (BSD-3-Clause, declared), `r-efi` (declared
 `MIT OR Apache-2.0 OR LGPL-2.1-or-later`; we elect MIT/Apache-2.0 and the
 checker only accepts it through that choice), `unicode-ident`
-(`(MIT OR Apache-2.0) AND Unicode-3.0`, proc-macro build dependency only).
+(`(MIT OR Apache-2.0) AND Unicode-3.0`, proc-macro build dependency only),
+`unsafe-libyaml` 0.2.11 (MIT; LICENSE-MIT opened; a Rust translation of
+libyaml containing extensive `unsafe` code, pulled in by `serde_yaml_ng`;
+acceptable because it parses only manifests that ship inside the product).
+
+## Developer tools used by CI (not dependencies, never shipped)
+
+| Tool | Version | Use | Evidence |
+|---|---|---|---|
+| `cargo-deny` | 0.22.2 | Advisory, license, ban and source gate (`deny.toml`) | installed and run in P0B; `advisories ok, bans ok, licenses ok, sources ok` |
 
 ## npm (`cloud/`, exact versions, locked by `package-lock.json`)
 

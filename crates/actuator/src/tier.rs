@@ -11,6 +11,17 @@ pub enum Tier {
     Lab,
 }
 
+impl Tier {
+    pub fn as_policy_tier(self) -> torque_policy::RequestingTier {
+        match self {
+            Self::Safe => torque_policy::RequestingTier::Safe,
+            Self::Overlay => torque_policy::RequestingTier::Overlay,
+            Self::Hook => torque_policy::RequestingTier::Hook,
+            Self::Lab => torque_policy::RequestingTier::Lab,
+        }
+    }
+}
+
 /// Risk class (D2): R0 read-only .. R3 injection.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 pub enum RiskClass {

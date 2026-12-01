@@ -8,6 +8,14 @@ members = [
     "crates/hwsim",
     "crates/profiles",
     "crates/api",
+    "crates/policy",
+    "crates/signing",
+    "crates/killswitch",
+    "crates/rules",
+    "crates/feature",
+    "crates/contract",
+    "crates/footprint",
+    "crates/dev",
 ]
 
 [workspace.package]
@@ -26,6 +34,7 @@ hex = "=0.4.3"
 thiserror = "=2.0.21"
 proptest = "=1.12.0"
 tempfile = "=3.27.0"
+serde_yaml_ng = "=0.10.0"
 
 torque-journal = { path = "crates/journal" }
 torque-stats = { path = "crates/stats" }
@@ -34,6 +43,12 @@ torque-actuator = { path = "crates/actuator" }
 torque-hwsim = { path = "crates/hwsim" }
 torque-profiles = { path = "crates/profiles" }
 torque-api = { path = "crates/api" }
+torque-policy = { path = "crates/policy" }
+torque-signing = { path = "crates/signing" }
+torque-killswitch = { path = "crates/killswitch" }
+torque-rules = { path = "crates/rules" }
+torque-feature = { path = "crates/feature" }
+torque-contract = { path = "crates/contract" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

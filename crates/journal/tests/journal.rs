@@ -14,6 +14,7 @@ fn begin(txn_id: TxnId, session_id: SessionId) -> RecordBody {
         intended_state: json!({"value": txn_id + 100}),
         verifier: "readback-eq".into(),
         created_at: 1_000 + txn_id,
+        why_key: Some("test.why".into()),
     })
 }
 
@@ -380,4 +381,49 @@ fn every_single_byte_corruption_is_detected_exhaustive() {
             }
         }
     }
+}
+
+#[test]
+fn ledger_tracks_every_status_and_drops_undo_after_revert() {
+    use torque_journal::ledger::{build_ledger, export_json, LedgerStatus};
+    let (mut j, _) = Journal::open(sample_journal()).unwrap();
+    j.append(begin(1, 1)).unwrap();
+    j.append(RecordBody::TxnVerified {
+        txn_id: 1,
+        ok: false,
+        detail: "differs".into(),
+        at: 20,
+    })
+    .unwrap();
+    j.append(RecordBody::TxnReverted {
+        txn_id: 1,
+        reason: "verify failed".into(),
+        at: 21,
+    })
+    .unwrap();
+    j.append(begin(2, 1)).unwrap();
+    j.append(RecordBody::TxnRevertFailed {
+        txn_id: 2,
+        error: "locked".into(),
+        at: 30,
+    })
+    .unwrap();
+    j.append(begin(3, 1)).unwrap();
+    let ledger = build_ledger(j.records());
+    let status: Vec<_> = ledger.iter().map(|e| (e.txn_id, e.status)).collect();
+    assert_eq!(
+        status,
+        vec![
+            (0, LedgerStatus::Active),
+            (1, LedgerStatus::Reverted),
+            (2, LedgerStatus::RevertFailed),
+            (3, LedgerStatus::Pending)
+        ]
+    );
+    assert_eq!(ledger[0].why_key.as_deref(), Some("test.why"));
+    assert_eq!(ledger[0].undo_token.as_deref(), Some("txn:0"));
+    assert_eq!(ledger[1].undo_token, None);
+    assert_eq!(ledger[2].status_detail.as_deref(), Some("locked"));
+    let exported = export_json(&ledger).unwrap();
+    assert!(exported.contains("torque-change-ledger-v1"));
 }

@@ -31,6 +31,10 @@ pub struct TxnBegin {
     /// Identifier of the verification procedure the actuator uses.
     pub verifier: String,
     pub created_at: UnixMillis,
+    /// Localization key for the Change Ledger's "why". `None` only in records
+    /// written before P0B.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why_key: Option<String>,
 }
 
 /// Every record kind. Unknown kinds fail closed on open.

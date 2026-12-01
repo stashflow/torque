@@ -17,9 +17,10 @@ import json
 import re
 import subprocess
 import sys
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("TORQUE_ROOT", Path(__file__).resolve().parent.parent))
 
 # Permissive licenses compatible with a proprietary product (D4: VENDOR/LINK).
 ALLOWED = {
@@ -117,18 +118,19 @@ def npm_packages() -> tuple[list[tuple[str, str, str | None]], set[str]]:
     return pkgs, direct
 
 
-def main() -> int:
+def evaluate(
+    rust: list[dict], rust_direct: set[str],
+    npm: list[tuple[str, str, str | None]], npm_direct: set[str],
+    registry: set[str],
+) -> list[str]:
+    """Pure gate logic: returns every error (empty = pass)."""
     errors: list[str] = []
-    registry = registered_names()
-
-    rust, rust_direct = rust_packages()
     for p in rust:
         lic = p.get("license")
         if not lic:
             errors.append(f"rust {p['name']} {p['version']}: no license metadata")
         elif not satisfiable(lic):
             errors.append(f"rust {p['name']} {p['version']}: license {lic!r} not allowed")
-    npm, npm_direct = npm_packages()
     for name, version, lic in npm:
         if not lic:
             errors.append(f"npm {name} {version}: no license metadata")
@@ -136,7 +138,13 @@ def main() -> int:
             errors.append(f"npm {name} {version}: license {lic!r} not allowed")
     for name in sorted((rust_direct | npm_direct) - registry):
         errors.append(f"direct dependency {name!r} is not registered in THIRD_PARTY.md")
+    return errors
 
+
+def main() -> int:
+    rust, rust_direct = rust_packages()
+    npm, npm_direct = npm_packages()
+    errors = evaluate(rust, rust_direct, npm, npm_direct, registered_names())
     print(f"checked {len(rust)} Rust and {len(npm)} npm packages; "
           f"{len(rust_direct | npm_direct)} direct dependencies against the registry")
     for e in errors:

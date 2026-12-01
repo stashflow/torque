@@ -16,8 +16,14 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cmake --preset linux-dev && cmake --build --preset linux-dev && ctest --preset linux-dev   # (cd native)
 # Windows: cmake --preset msvc-x64 && cmake --build --preset msvc-x64-release && ctest --preset msvc-x64-release
 cd cloud && npm ci && npm run typecheck && npm test
-python3 tools/check_licenses.py
+python3 -m unittest discover -s tools/tests       # gate self-tests
+python3 tools/check_licenses.py && python3 tools/check_lockfiles.py
+python3 tools/check_binaries.py && python3 tools/check_egress.py
+cargo deny --locked check                         # cargo install --locked cargo-deny@0.22.2
+cargo run -q -p torque-dev -- check               # manifests, rule packs, claims registry
 ```
+
+New feature: `cargo run -q -p torque-dev -- new-feature <id> --tier safe --risk R1`.
 
 ## Docs
 
@@ -27,3 +33,7 @@ python3 tools/check_licenses.py
 - `docs/UNVERIFIED.md` — facts not yet confirmed, and what they gate
 - `docs/LAB_PROTOCOL.md` — what the owner runs on real hardware
 - `THIRD_PARTY.md` — dependency registry (CI-enforced)
+- `docs/RULES.md` — rule-pack expression language
+- `docs/CLAIMS.md` — generated claims registry
+- `docs/RELEASE_GATES.md` — supply-chain and release gates
+- `docs/EGRESS_ALLOWLIST.md` — every network destination (none yet)

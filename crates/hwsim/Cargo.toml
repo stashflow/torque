@@ -12,8 +12,17 @@ serde.workspace = true
 serde_json.workspace = true
 torque-capability.workspace = true
 torque-actuator.workspace = true
+torque-policy.workspace = true
+torque-feature.workspace = true
+torque-rules.workspace = true
 
 [dev-dependencies]
+torque-api.workspace = true
+torque-contract.workspace = true
+torque-killswitch.workspace = true
+torque-signing.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
 proptest.workspace = true
 torque-journal.workspace = true
 

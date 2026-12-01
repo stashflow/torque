@@ -26,9 +26,13 @@ jobs:
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - name: Unit, property and simulator tests
         run: cargo test --workspace --locked
-      - name: Exhaustive journal corruption sweep
+      - name: Exhaustive journal corruption sweep and scaffold compile check
         if: matrix.os == 'ubuntu-latest'
-        run: cargo test --release -p torque-journal --locked -- --ignored
+        run: |
+          cargo test --release -p torque-journal --locked -- --ignored
+          cargo test -p torque-dev --locked -- --ignored
+      - name: Feature manifests, rule packs and claims registry
+        run: cargo run --locked -q -p torque-dev -- check
 
   native:
     strategy:
@@ -62,12 +66,29 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
+      - run: npm audit --audit-level=low
       - run: npm run typecheck
       - run: npm test
 
-  licenses:
+  supply-chain:
+    # D1.3 gates. Any failure blocks the merge.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: rustup show
-      - run: python3 tools/check_licenses.py
+      - name: Gate self-tests
+        run: python3 -m unittest discover -s tools/tests
+      - name: License and registration gate
+        run: python3 tools/check_licenses.py
+      - name: Lockfile hashes and exact pins
+        run: python3 tools/check_lockfiles.py
+      - name: Third-party binaries by hash
+        run: python3 tools/check_binaries.py
+      - name: Egress allowlist
+        run: python3 tools/check_egress.py
+      - name: cargo-deny (advisories, licenses, bans, sources)
+        run: |
+          cargo install --locked cargo-deny@0.22.2
+          cargo deny --locked check
+      - name: SBOM
+        run: SOURCE_DATE_EPOCH=$(git log -1 --format=%ct) python3 tools/sbom.py sbom.cdx.json

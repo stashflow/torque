@@ -62,7 +62,14 @@ pub trait Actuator {
     fn verifier(&self) -> &'static str {
         "readback-equals-intended"
     }
-    /// Actuator-specific checks (e.g. a denylist). Must not change state.
+    /// Describes the change for the Do-No-Harm policy engine. Called before
+    /// anything is journaled; a refused description stops the change.
+    fn describe(
+        &self,
+        target: &Target,
+        intended: &StateSnapshot,
+    ) -> Result<torque_policy::ActionDescriptor, ActuatorError>;
+    /// Actuator-specific checks. Must not change state.
     fn preconditions(
         &self,
         target: &Target,
@@ -83,6 +90,8 @@ pub struct ChangeRequest {
     pub actuator_id: String,
     pub target: Target,
     pub intended: StateSnapshot,
+    /// Localization key explaining why this change is made (Change Ledger, D1.2).
+    pub why_key: String,
 }
 
 /// Actuators by id. Recovery resolves journaled `actuator_id`s through this.

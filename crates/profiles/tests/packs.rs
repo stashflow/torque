@@ -75,7 +75,9 @@ fn bad_signatures_are_rejected_before_parsing() {
     tampered[n - 3] ^= 1;
     assert_eq!(
         verify_and_parse(&tampered, &v.envelope, &keys),
-        Err(SignatureError::Invalid)
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::Invalid
+        ))
     );
 
     let mut env = v.envelope.clone();
@@ -89,14 +91,18 @@ fn bad_signatures_are_rejected_before_parsing() {
     );
     assert_eq!(
         verify_and_parse(&v.payload, &env, &keys),
-        Err(SignatureError::Invalid)
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::Invalid
+        ))
     );
 
     let garbage = b"this is not json";
     let env = sign(garbage, &v.key_id, &[9u8; 32]);
     assert_eq!(
         verify_and_parse(garbage, &env, &keys),
-        Err(SignatureError::Invalid)
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::Invalid
+        ))
     );
 
     let env = SignatureEnvelope {
@@ -105,7 +111,9 @@ fn bad_signatures_are_rejected_before_parsing() {
     };
     assert!(matches!(
         verify_and_parse(&v.payload, &env, &keys),
-        Err(SignatureError::UnknownKey(_))
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::UnknownKey(_)
+        ))
     ));
     let env = SignatureEnvelope {
         algorithm: "rsa".into(),
@@ -113,7 +121,9 @@ fn bad_signatures_are_rejected_before_parsing() {
     };
     assert!(matches!(
         verify_and_parse(&v.payload, &env, &keys),
-        Err(SignatureError::Algorithm(_))
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::Algorithm(_)
+        ))
     ));
     let env = SignatureEnvelope {
         signature_hex: "abc".into(),
@@ -121,7 +131,9 @@ fn bad_signatures_are_rejected_before_parsing() {
     };
     assert_eq!(
         verify_and_parse(&v.payload, &env, &keys),
-        Err(SignatureError::Encoding)
+        Err(SignatureError::Signature(
+            torque_signing::SignatureError::Encoding
+        ))
     );
 }
 

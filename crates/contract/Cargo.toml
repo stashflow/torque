@@ -1,0 +1,19 @@
+[package]
+name = "torque-contract"
+description = "Reusable D3.6 contract-test suite for actuators and rule packs (test support; never shipped)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+torque-actuator.workspace = true
+torque-capability.workspace = true
+torque-journal.workspace = true
+torque-policy.workspace = true
+torque-rules.workspace = true
+
+[lints]
+workspace = true

@@ -75,6 +75,10 @@ pub enum EngineError {
     TierDenied(TierDenial),
     #[error("required capabilities unmet: {0:?}")]
     CapabilitiesUnmet(Vec<Unmet>),
+    #[error("refused by the Do-No-Harm policy: {0}")]
+    PolicyViolation(torque_policy::Violation),
+    #[error("change request has no why_key for the Change Ledger")]
+    MissingWhy,
     #[error("precondition failed: {0}")]
     Precondition(String),
     #[error("Safe Mode is active; optimizations are disabled until the user re-enables them")]
@@ -294,6 +298,14 @@ impl<S: Storage> Engine<S> {
         if state.quarantined.contains(&scope) {
             return Err(EngineError::Quarantined(scope));
         }
+        if req.why_key.trim().is_empty() {
+            return Err(EngineError::MissingWhy);
+        }
+        let description = actuator
+            .describe(&req.target, &req.intended)
+            .map_err(EngineError::Actuator)?;
+        torque_policy::check(&description, actuator.tier().as_policy_tier())
+            .map_err(EngineError::PolicyViolation)?;
         actuator
             .preconditions(&req.target, &req.intended, ctx)
             .map_err(EngineError::Precondition)?;
@@ -316,6 +328,7 @@ impl<S: Storage> Engine<S> {
             intended_state: req.intended.0.clone(),
             verifier,
             created_at: self.clock.now(),
+            why_key: Some(req.why_key.clone()),
         };
         self.journal.append(RecordBody::TxnBegin(begin.clone()))?;
         self.crash_point(Step::BeginJournaled)?;

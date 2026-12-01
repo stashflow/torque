@@ -1,0 +1,18 @@
+[package]
+name = "torque-signing"
+description = "Domain-separated Ed25519 detached signatures for signed data (packs, rule packs, kill switch)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

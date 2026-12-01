@@ -63,3 +63,9 @@ at least the last acknowledged seq (the extra record is the session start; a
 truncated, unacknowledged tail is expected). The appended records use a dummy
 txn id and are not a valid transaction history; do not point the service at
 this file.
+
+## LAB-FP-1: footprint pilot (blocked on U-FP-1)
+
+Purpose: measure the service's idle footprint so `budgets/service-idle.json`
+can get real numbers (D1.5, F5). Blocked until the Windows sampling backend
+exists; there is also no service process yet (P2). Nothing to run now.
