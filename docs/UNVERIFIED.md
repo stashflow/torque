@@ -26,6 +26,19 @@ entry names the feature it gates; gated features stay disabled.
 | U-CI-2 | `cargo install --locked cargo-deny@0.22.2` on GitHub runners, and `npm audit` registry access in CI. Both ran in this container. | First CI run. | CI supply-chain job. | open |
 | U-OWN-1 | GitHub handle(s) for CODEOWNERS (user vs organization team syntax). | Owner. | Two-person review gate. | open (owner) |
 
+| U-TEL-1 | PresentMon 2.6.1 real output on the owner's Windows build matches the source-verified CSV layout, and how NaN prints in the release build. | LAB-TEL-1. | Every frame-based metric on real hardware. | open |
+| U-TEL-2 | The running PresentMon binary is 2.6.1 and its SHA-256 (the runner refuses any other hash). | LAB-TEL-1 step 1. | `run_capture` on the owner's PC. | open (owner) |
+| U-TEL-3 | A per-process VRAM usage source for *another* process. DXGI `QueryVideoMemoryInfo` reports only the caller's usage (verified), so it cannot be used. Candidates (unverified): GPU performance counters per process; DxgKrnl ETW allocation events. | Microsoft docs for the GPU performance counters; PresentMon's ETW usage. | Radar `vram_bound` on real hardware (always `not_evaluated` until then). | open |
+| U-TEL-4 | `GetSystemTimes` on machines with more than 64 logical processors sums only the calling thread's primary processor group (documented); multi-group handling not implemented. | Microsoft docs (read). | CPU busy % on >64-thread machines. | known limit |
+| U-TEL-5 | `torque-telemetry::windows_probe` (DXGI adapter enumeration, GetSystemTimes, GlobalMemoryStatusEx, GetSystemPowerStatus): type-checked for x86_64-pc-windows-msvc only; never linked or run. | LAB-BUILD-1 plus a probe run (P2 adds a CLI). | Real CapabilityMap GPU facts and system counters. | open |
+| U-TEL-6 | Running PresentMon from the Torque service account: privilege model (admin vs Performance Log Users) and interaction with protected/anti-cheat titles (PresentMon is ETW-based and opens no handle to the game, but each anti-cheat's view of an active ETW session is unreviewed). | PresentMon docs; per-anti-cheat review (A4, P8). | Frame capture in protected titles. | open |
+| U-TEL-7 | Native in-process ETW consumption (PresentMon SDK/service or own consumer). Not written; P11. | PresentMon SDK docs (README-Service.md). | Removing the external-process dependency. | deferred |
+| U-LIC-1 | AMD ADLX SDK license acceptance (read in P1; see THIRD_PARTY.md). | Owner (and counsel). | AMD GPU telemetry/tuning (the owner's lab GPU). | blocked (owner) |
+| U-LIC-2 | Intel IGCL license sign-off (read in P1). | Owner/counsel. | Intel GPU telemetry. | blocked (owner) |
+| U-LIC-3 | NVIDIA NVML/NVAPI license: not obtained or read. | NVIDIA developer site. | NVIDIA GPU telemetry. | open |
+| U-RAD-1 | Every `radar.*` threshold. The simulator pack holds placeholders (`assumption`, `unverified`). | LAB-RADAR-1. | Radar labels on real hardware. | open |
+| U-RAD-2 | The intervention hypothesis (render-scale reduction raises FPS when GPU-bound and not when CPU-bound or capped). Standard reasoning, but it is what LAB-RADAR-1 tests. | LAB-RADAR-1. | Calibration ground truth. | open |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

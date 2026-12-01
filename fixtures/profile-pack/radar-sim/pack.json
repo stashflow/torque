@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "pack_id": "radar.simulator-placeholders",
+  "pack_version": 1,
+  "description": "SIMULATOR ONLY. Placeholder Bottleneck Radar thresholds so the decision procedure can be exercised on synthetic traces. Not calibrated on any hardware; replaced by LAB-RADAR-1 results.",
+  "entries": [
+    {"key": "radar.gpu_bound_busy_ratio", "value": {"status": "unverified", "value": 0.85},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder: GPU busy fills most of the frame."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.cpu_bound_busy_ratio", "value": {"status": "unverified", "value": 0.85},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder: CPU busy fills most of the frame."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.limited_max_busy_ratio", "value": {"status": "unverified", "value": 0.5},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder: both processors idle half the frame or more."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.pacing_cv", "value": {"status": "unverified", "value": 0.3},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.pacing_p99_over_p50", "value": {"status": "unverified", "value": 2.0},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.vram_usage_over_budget", "value": {"status": "unverified", "value": 1.0},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Usage above the OS-provided budget is where Microsoft documents possible stutter; exact cut unverified."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.min_frames", "value": {"status": "unverified", "value": 120},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder window size."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}},
+    {"key": "radar.min_known_fraction", "value": {"status": "unverified", "value": 0.8},
+     "provenance": {"source": {"kind": "assumption", "rationale": "Simulator placeholder."}, "recorded_by": "builder", "recorded_on": "2026-12-01"},
+     "applies_to": {"title": null, "game_build": null, "driver": null, "os_build": null}}
+  ]
+}

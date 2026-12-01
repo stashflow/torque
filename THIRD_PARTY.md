@@ -22,6 +22,7 @@ P0B work.
 | `hex` | 0.4.3 | Hex encoding | MIT OR Apache-2.0 | declared; both license files present | LINK | yes |
 | `thiserror` | 2.0.21 | Error derive macros | MIT OR Apache-2.0 | declared; both license files present | LINK | yes |
 | `serde_yaml_ng` | 0.10.0 | Parses bundled `feature.yaml` manifests (never remote data) | MIT | declared; LICENSE opened, MIT text | LINK | yes |
+| `windows` | 0.101.0 | Win32/DXGI bindings for the Windows probes (`torque-telemetry`, Windows only); signatures come from Microsoft's API metadata | MIT OR Apache-2.0 | declared; license-mit and license-apache-2.0 present in package | LINK | yes (Windows) |
 | `proptest` | 1.12.0 | Property tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 | `tempfile` | 3.27.0 | Temp dirs in tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 
@@ -33,6 +34,20 @@ checker only accepts it through that choice), `unicode-ident`
 `unsafe-libyaml` 0.2.11 (MIT; LICENSE-MIT opened; a Rust translation of
 libyaml containing extensive `unsafe` code, pulled in by `serde_yaml_ng`;
 acceptable because it parses only manifests that ship inside the product).
+
+## External tools invoked at runtime (not linked, not shipped yet)
+
+| Tool | Version verified | Use | License | Evidence | Mode |
+|---|---|---|---|---|---|
+| PresentMon console application (Intel, GameTechDev/PresentMon) | 2.6.1 (commit e580ac87f21ce7885df7bce46d5022ad789a2eac) | Frame capture; Torque parses its CSV (`torque-telemetry::presentmon`) | MIT | LICENSE.txt read at that commit | Owner-installed; run only when its SHA-256 matches the pinned hash. Bundling or in-process SDK use is P11. |
+
+## Vendor GPU SDKs: license review (P1), all NOT in use
+
+| SDK | Source reviewed | License finding | Decision |
+|---|---|---|---|
+| AMD ADLX | GPUOpen-LibrariesAndSDKs/ADLX @ 32b5a740d42295c5dfe9026b9f52683da0f3af91, "ADLX SDK License Agreement.pdf" | Proprietary. Headers are "Sample Code"; Derivative Works may be distributed only in object code, under an EULA substantially similar to AMD's Schedule B (no reverse engineering, AMD as third-party beneficiary, etc.), solely for use with AMD hardware. Using the SDK constitutes acceptance. | **Blocked: owner decision** (accepting it binds the owner and constrains Torque's EULA). Not used. |
+| Intel IGCL | intel/drivers.gpu.control-library @ 1db55c364b15649427a71a05d950ab9c1eaf9a07, License.txt/LICENSE | Intel Software License Agreement: use/redistribution "solely for use on Intel platforms", notice retention, no reverse engineering of binaries, indemnity, Delaware law. | **Blocked: owner/counsel sign-off.** Not used. |
+| NVIDIA NVML / NVAPI | not obtained | Not read. | **AVOID** until the license is obtained and read (D4). |
 
 ## Developer tools used by CI (not dependencies, never shipped)
 

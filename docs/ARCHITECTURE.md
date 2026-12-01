@@ -1,4 +1,4 @@
-# Architecture (as built through P0B)
+# Architecture (as built through P1)
 
 ```
 crates/
@@ -17,6 +17,10 @@ crates/
   contract    reusable D3.6 contract suite (test support, never shipped)
   footprint   footprint-budget harness (Linux backend; Windows is U-FP-1)
   dev         torque-dev CLI: new-feature, check, claims
+  telemetry   PresentMon CSV parser + pinned-hash runner, system counters,
+              Windows probes (DXGI, CPU, memory, power), GPU telemetry trait,
+              replayable recordings
+  radar       Bottleneck Radar decision procedure + calibration harness
 features/     feature manifests, rule packs (toy-refresh-fix = simulator fixture)
 budgets/      footprint budgets (all unset until the pilot)
 native/bench  C++20 bench-rig scene model (pure); renderers are P3
@@ -58,6 +62,14 @@ by the property test in `crates/hwsim/tests/contract.rs`).
   model).
 * A real service process that wires features, probes, the kill switch and
   the engine together (P2 builds the first real actuators).
+
+## Telemetry flow (P1)
+
+PresentMon (owner-installed, SHA-256 pinned) → CSV on stdout →
+`presentmon::CsvReader` → `FrameRecord`s (missing = `None`) → window →
+`radar::classify` with `radar.*` thresholds from a profile pack →
+`RadarResult` (label, confidence, reasons, not_evaluated). Recordings
+(`recording.rs`) replay byte-exactly for tests and calibration.
 
 ## Feature Factory flow (P0B)
 

@@ -33,6 +33,8 @@ New feature: `cargo run -q -p torque-dev -- new-feature <id> --tier safe --risk 
 - `docs/UNVERIFIED.md` — facts not yet confirmed, and what they gate
 - `docs/LAB_PROTOCOL.md` — what the owner runs on real hardware
 - `THIRD_PARTY.md` — dependency registry (CI-enforced)
+- `docs/TELEMETRY.md` — what telemetry facts are verified, and from where
+- `docs/RADAR.md` — Bottleneck Radar decision procedure
 - `docs/RULES.md` — rule-pack expression language
 - `docs/CLAIMS.md` — generated claims registry
 - `docs/RELEASE_GATES.md` — supply-chain and release gates

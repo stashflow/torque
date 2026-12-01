@@ -15,8 +15,11 @@ torque-actuator.workspace = true
 torque-policy.workspace = true
 torque-feature.workspace = true
 torque-rules.workspace = true
+torque-telemetry.workspace = true
 
 [dev-dependencies]
+torque-radar.workspace = true
+torque-profiles.workspace = true
 torque-api.workspace = true
 torque-contract.workspace = true
 torque-killswitch.workspace = true

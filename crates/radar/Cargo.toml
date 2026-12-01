@@ -1,0 +1,22 @@
+[package]
+name = "torque-radar"
+description = "Bottleneck Radar: transparent per-window bottleneck classification and calibration harness (A8)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+torque-profiles.workspace = true
+torque-stats.workspace = true
+torque-telemetry.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

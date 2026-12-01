@@ -31,6 +31,11 @@ jobs:
         run: |
           cargo test --release -p torque-journal --locked -- --ignored
           cargo test -p torque-dev --locked -- --ignored
+      - name: Windows-only code type-check from Linux
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          rustup target add x86_64-pc-windows-msvc
+          cargo clippy -p torque-telemetry --target x86_64-pc-windows-msvc --locked -- -D warnings
       - name: Feature manifests, rule packs and claims registry
         run: cargo run --locked -q -p torque-dev -- check
 

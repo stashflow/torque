@@ -2,6 +2,8 @@
 //! claim about real hardware, and every fact it produces is tagged
 //! [`FactSource::Simulated`] so it can never reach a receipt or marketing.
 
+pub mod synth;
+
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
