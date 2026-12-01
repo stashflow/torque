@@ -1,0 +1,6 @@
+{
+  "format": "torque-pack-sig-v1",
+  "algorithm": "ed25519",
+  "key_id": "test-only-2026-12",
+  "signature_hex": "50991acdac6a58ca2aa404d15598f2258cc67c8561cfc37faa559b9cf586f1afa55c5772f2a6a1970a695530ae87d188cdc8b0c7d5806aa34ce0ede6a229b30c"
+}

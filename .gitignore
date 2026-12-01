@@ -1,0 +1,8 @@
+/target/
+/native/build/
+/cloud/node_modules/
+/cloud/dist/
+*.pdb
+*.obj
+.vs/
+__pycache__/

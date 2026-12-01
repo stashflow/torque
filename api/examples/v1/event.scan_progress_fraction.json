@@ -1,0 +1,1 @@
+{"type": "scan_progress", "phase": "probe.gpu", "progress": {"kind": "fraction", "value": 0.25}, "provenance": "simulated"}

@@ -1,0 +1,6 @@
+add_library(torque_bench_model STATIC src/scene_spec.cpp)
+target_include_directories(torque_bench_model PUBLIC include)
+
+add_executable(torque_bench_model_tests tests/scene_spec_tests.cpp)
+target_link_libraries(torque_bench_model_tests PRIVATE torque_bench_model)
+add_test(NAME torque_bench_model_tests COMMAND torque_bench_model_tests)

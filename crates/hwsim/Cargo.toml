@@ -1,0 +1,21 @@
+[package]
+name = "torque-hwsim"
+description = "Hardware/OS simulator with fault injection, for tests and UI development (A5)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+torque-capability.workspace = true
+torque-actuator.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+torque-journal.workspace = true
+
+[lints]
+workspace = true

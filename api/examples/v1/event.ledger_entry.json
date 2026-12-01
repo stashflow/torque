@@ -1,0 +1,1 @@
+{"type": "ledger_entry", "txn_id": 4, "what_key": "ledger.sim_setting.changed", "at_unix_ms": 1764547200000, "undo_token": "txn:4", "provenance": "simulated"}

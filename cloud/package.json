@@ -1,0 +1,20 @@
+{
+  "name": "torque-cloud",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Torque cloud backend (licensing, signed profile packs, fleet ingestion). P0: pack signing only.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
+    "test-vector": "node --experimental-strip-types scripts/make-test-vector.ts ../fixtures/profile-pack/test-vector-1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2"
+  }
+}

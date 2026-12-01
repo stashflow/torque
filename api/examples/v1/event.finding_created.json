@@ -1,0 +1,14 @@
+{"type": "finding_created", "finding": {
+  "id": "rig-doctor.power-plan-mismatch",
+  "severity": "advisory",
+  "why_key": "finding.power_plan_mismatch.why",
+  "why_args": {"current_plan": "balanced"},
+  "evidence_refs": ["probe:power.active_plan"],
+  "tier": "safe",
+  "risk_class": "R2",
+  "reversible": true,
+  "undo_token": null,
+  "claims_allowed": ["diagnostic_only"],
+  "confidence": null,
+  "provenance": "simulated"
+}}

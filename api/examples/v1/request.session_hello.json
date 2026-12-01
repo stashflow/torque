@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 1, "method": "session.hello", "params": {"client": "torque-ui", "api_version": {"major": 1, "minor": 0}}}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "pack_id": "test.example-pack",
+  "pack_version": 1,
+  "description": "TEST VECTOR. Values are placeholders and are all unset or unverified.",
+  "entries": [
+    {
+      "key": "ue.game_user_settings.path",
+      "value": {
+        "status": "unset",
+        "missing": "Path not yet verified on a real install (owner to supply)."
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Engine convention; unverified for any specific title."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": "example-title",
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "radar.gpu_bound_busy_ratio",
+      "value": {
+        "status": "unverified",
+        "value": 0.9
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Placeholder threshold for simulator tests only; to be calibrated in P1."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}

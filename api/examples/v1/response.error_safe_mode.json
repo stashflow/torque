@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": "a7", "error": {"code": -32003, "message": "Safe Mode is active", "data": {"since_unix_ms": 1764547200000}}}
