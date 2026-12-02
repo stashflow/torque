@@ -1,0 +1,8 @@
+# Check text files out with LF on every OS. Several checks compare generated
+# files byte-for-byte (e.g. docs/CLAIMS.md via `torque-dev check`), and Git for
+# Windows defaults to core.autocrlf=true, which rewrites them to CRLF.
+* text=auto eol=lf
+
+# cmd.exe needs CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
