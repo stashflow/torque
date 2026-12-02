@@ -264,3 +264,44 @@ pub fn mad_flags(values: &[f64], threshold: f64) -> Result<Vec<bool>, StatsError
         .map(|v| (v - median).abs() / scale > threshold)
         .collect())
 }
+
+/// Percentile-bootstrap CI for mean(b) − mean(a) with *independent*
+/// resampling of each group (unpaired samples, e.g. runs before and after a
+/// driver update). Same quantile rule as `bootstrap_mean_ci`.
+pub fn bootstrap_diff_ci(
+    a: &[f64],
+    b: &[f64],
+    cfg: &BootstrapConfig,
+) -> Result<ConfidenceInterval, StatsError> {
+    cfg.validate()?;
+    for g in [a, b] {
+        if g.len() < 2 {
+            return Err(StatsError::TooFewSamples {
+                needed: 2,
+                have: g.len(),
+            });
+        }
+        check_finite(g)?;
+    }
+    let mut rng = SplitMix64::new(cfg.seed);
+    let mut diffs = Vec::with_capacity(cfg.resamples as usize);
+    let resample_mean = |g: &[f64], rng: &mut SplitMix64| {
+        let s: f64 = (0..g.len())
+            .map(|_| g[rng.below(g.len() as u64) as usize])
+            .sum();
+        s / g.len() as f64
+    };
+    for _ in 0..cfg.resamples {
+        let ma = resample_mean(a, &mut rng);
+        let mb = resample_mean(b, &mut rng);
+        diffs.push(mb - ma);
+    }
+    diffs.sort_by(f64::total_cmp);
+    let alpha = 1.0 - cfg.confidence;
+    Ok(ConfidenceInterval {
+        lower: percentile(&diffs, 100.0 * alpha / 2.0)?,
+        upper: percentile(&diffs, 100.0 * (1.0 - alpha / 2.0))?,
+        confidence: cfg.confidence,
+        method: CiMethod::PercentileBootstrap,
+    })
+}

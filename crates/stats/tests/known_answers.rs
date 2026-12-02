@@ -271,3 +271,15 @@ fn splitmix64_matches_published_first_output_and_cpp_bench_model() {
     // Same constant is asserted in native/bench/tests/scene_spec_tests.cpp.
     assert_eq!(SplitMix64::new(0).next_u64(), 0xE220_A839_7B1D_CDAF);
 }
+
+#[test]
+fn unpaired_bootstrap_known_cases() {
+    let cfg = BootstrapConfig::default();
+    let a = [100.0, 101.0, 99.0, 100.5, 99.5];
+    let b = [90.0, 91.0, 89.0, 90.5, 89.5];
+    let ci = bootstrap_diff_ci(&a, &b, &cfg).unwrap();
+    assert!(ci.upper < 0.0 && ci.lower > -12.0, "{ci:?}");
+    let same = bootstrap_diff_ci(&a, &a, &cfg).unwrap();
+    assert!(same.contains_zero());
+    assert!(bootstrap_diff_ci(&a, &[1.0], &cfg).is_err());
+}

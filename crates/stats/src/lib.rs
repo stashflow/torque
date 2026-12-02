@@ -10,7 +10,8 @@ pub use frames::{
     percentile, FrameSummary, FrameTimes, LowDefinition, StatsError, PERCENTILE_METHOD,
 };
 pub use inference::{
-    bootstrap_mean_ci, bootstrap_p_value, holm_adjust, mad_flags, paired_analysis, BootstrapConfig,
-    CiMethod, ConfidenceInterval, Direction, HolmResult, PairedResult, Verdict,
+    bootstrap_diff_ci, bootstrap_mean_ci, bootstrap_p_value, holm_adjust, mad_flags,
+    paired_analysis, BootstrapConfig, CiMethod, ConfidenceInterval, Direction, HolmResult,
+    PairedResult, Verdict,
 };
 pub use rng::SplitMix64;

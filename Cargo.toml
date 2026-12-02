@@ -23,6 +23,7 @@ members = [
     "crates/sweetspot",
     "crates/queuezero",
     "crates/cleansweep",
+    "crates/diagnostics",
 ]
 
 [workspace.package]
@@ -78,6 +79,7 @@ torque-proof = { path = "crates/proof" }
 torque-sweetspot = { path = "crates/sweetspot" }
 torque-queuezero = { path = "crates/queuezero" }
 torque-cleansweep = { path = "crates/cleansweep" }
+torque-diagnostics = { path = "crates/diagnostics" }
 libc = "=0.2.191"
 
 [workspace.lints.rust]

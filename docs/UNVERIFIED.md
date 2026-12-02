@@ -60,6 +60,11 @@ entry names the feature it gates; gated features stay disabled.
 | U-CS-4 | Shell recycle-bin deletion for Space Map: not implemented (IFileOperation semantics unverified). | Microsoft docs. | Space Map deletion (read-only meanwhile). | open |
 | U-CS-5 | Volume free-space measurement on Windows (`GetDiskFreeSpaceExW`): type-checked only; Linux `statvfs` exercised in tests. | LAB-CS-1. | "Freed" figure on Windows. | open |
 
+| U-P9-1 | Stutter detection parameters (window 60, factor 2.0, floor 25 ms) and Cause Finder slack are starting points. | LAB-DIAG-1. | Stutter Map / Cause Finder precision. | open |
+| U-P9-2 | Event provider names and ids in `features/crash-coach/event-map.pack.json` (from memory, shipped unverified; findings say "possible"). | Microsoft docs; LAB-DIAG-1 Event Viewer entries. | Crash Coach / Stability Sentinel. | open |
+| U-P9-3 | Probes producing Cause Finder signals (shader-compile, disk stall, DPC/ISR, throttling, background process start) and the Event Log reader: not written; the analysis is pure over supplied signals. | ETW provider docs (P11). | Real-hardware cause attribution. | open |
+| U-P9-4 | Export scrubber patterns (user/home paths, e-mail, IPv4, MAC, listed keys) are a defensive set, not proven complete; IPv6 and free-text names are not detected. | Privacy review (P8). | Rig Report / support bundle privacy. | open |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

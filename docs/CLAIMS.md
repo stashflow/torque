@@ -8,15 +8,22 @@ nothing beyond its row (A7.5, D3.1), and copy is screened by
 | Feature | Tier | Risk | Stage | claims_allowed |
 |---|---|---|---|---|
 | `app-radar` | Safe | R0 | Simulated | diagnostic_only |
+| `cause-finder` | Safe | R0 | Simulated | diagnostic_only |
 | `clean-lane` | Safe | R2 | Draft | diagnostic_only |
 | `clean-sweep` | Safe | R1 | Simulated | disk_space_freed_measured |
+| `crash-coach` | Safe | R0 | Simulated | diagnostic_only |
 | `hybrid-steer` | Safe | R1 | Draft | diagnostic_only |
 | `power-steward` | Safe | R2 | Simulated | diagnostic_only |
 | `queue-zero` | Safe | R1 | Draft | diagnostic_only |
 | `quiet-mode` | Safe | R1 | Simulated | diagnostic_only |
 | `registry-radar` | Safe | R0 | Simulated | diagnostic_only |
+| `regression-radar` | Safe | R0 | Simulated | diagnostic_only |
 | `rig-doctor` | Safe | R2 | Simulated | diagnostic_only |
+| `rig-report` | Safe | R0 | Simulated | diagnostic_only |
+| `side-panel` | Safe | R0 | Simulated | diagnostic_only |
 | `space-map` | Safe | R0 | Simulated | diagnostic_only |
+| `stability-sentinel` | Safe | R0 | Simulated | diagnostic_only |
+| `stutter-map` | Safe | R0 | Simulated | diagnostic_only |
 | `sweet-spot` | Safe | R1 | Draft | diagnostic_only |
 | `toy-refresh-fix` | Safe | R1 | Simulated | diagnostic_only |
 | `twin-finder` | Safe | R1 | Simulated | disk_space_freed_measured |

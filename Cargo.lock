@@ -674,6 +674,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-diagnostics"
+version = "0.0.1"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-api",
+ "torque-profiles",
+ "torque-stats",
+ "torque-telemetry",
+]
+
+[[package]]
 name = "torque-feature"
 version = "0.0.1"
 dependencies = [

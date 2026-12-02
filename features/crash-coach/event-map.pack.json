@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "pack_id": "crash.event_map",
+  "pack_version": 1,
+  "description": "Crash Coach / Stability Sentinel event table. UNVERIFIED: provider names and event ids are from memory and must be checked against Microsoft documentation and real Event Viewer entries (LAB-DIAG-1) before findings can be stated as fact; until then findings say 'possible'.",
+  "entries": [
+    {
+      "key": "crash.event_map",
+      "value": {
+        "status": "unverified",
+        "value": [
+          {
+            "provider": "Display",
+            "event_id": 4101,
+            "cause": "driver_timeout"
+          },
+          {
+            "provider": "Application Error",
+            "event_id": 1000,
+            "cause": "application_crash"
+          },
+          {
+            "provider": "Microsoft-Windows-WHEA-Logger",
+            "event_id": 17,
+            "cause": "hardware_error_corrected"
+          },
+          {
+            "provider": "Microsoft-Windows-WHEA-Logger",
+            "event_id": 19,
+            "cause": "hardware_error_corrected"
+          },
+          {
+            "provider": "Microsoft-Windows-WHEA-Logger",
+            "event_id": 18,
+            "cause": "hardware_error_fatal"
+          },
+          {
+            "provider": "Microsoft-Windows-Kernel-Power",
+            "event_id": 41,
+            "cause": "unexpected_shutdown"
+          }
+        ]
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Event ids from memory; verify in LAB-DIAG-1."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}
