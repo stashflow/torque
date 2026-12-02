@@ -5,6 +5,7 @@
 //! yet (U-API-1); on Windows the binary exits with that message.
 use std::process::ExitCode;
 
+#[cfg(unix)]
 fn arg(args: &[String], name: &str) -> Option<String> {
     args.windows(2).find(|w| w[0] == name).map(|w| w[1].clone())
 }

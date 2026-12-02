@@ -258,6 +258,8 @@ fn quarantine_passes_the_contract_with_byte_identical_restore() {
         setup(&b);
         b.canonicalize().unwrap().join(p)
     };
+    // Only pushed to under cfg(unix) (symlink case below).
+    #[cfg_attr(not(unix), allow(unused_mut))]
     let mut forbidden = vec![
         q(canon("outside/secret.txt"), "user data"),
         q(canon("junk/locked.tmp"), "busy"),
