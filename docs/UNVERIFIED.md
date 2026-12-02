@@ -50,6 +50,10 @@ entry names the feature it gates; gated features stay disabled.
 | U-P3-2 | Default A/B design numbers (8 blocks, 5 s runs, 0.5 s warm-up, guard tolerances, thermal gate values in tests) are starting points, not calibrated. | P3 pilot on the owner's PC (A7.3). | Every receipt's power and false-positive rate. | open |
 | U-P3-3 | Fortnite settings file location and keys (`features/sweet-spot/fortnite.pack.json` is entirely unset). | LAB-SWEET-1. | Sweet Spot for Fortnite. | open (owner) |
 
+| U-P4-1 | Queue Zero controller parameters (target queue, dead band, step, max margin, throughput tolerance) are simulator starting points. | LAB-QZ-1 then LAB-LAT-1. | Any Queue Zero claim. | open |
+| U-P4-2 | Detection/enablement of in-game Reflex / Anti-Lag 2 / XeLL: not implemented. PresentMon has a verified `--track_pc_latency` flag (PC Latency events) that could detect Reflex-instrumented games; Torque's runner does not pass it yet. Anti-Lag 2 and XeLL detection need game settings keys (unset). | PresentMon source for the PC Latency provider; per-game settings files. | Queue Zero's in-game low-latency detection. | open |
+| U-P4-3 | Vendor driver frame limiters / low-latency modes (AMD Chill/Anti-Lag via ADLX, NVIDIA via NVAPI, Intel via IGCL): license-gated (U-LIC-1..3). | Owner license decision. | Vendor cap path. | blocked (owner) |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

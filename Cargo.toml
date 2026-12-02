@@ -21,6 +21,7 @@ members = [
     "crates/system",
     "crates/proof",
     "crates/sweetspot",
+    "crates/queuezero",
 ]
 
 [workspace.package]
@@ -73,6 +74,7 @@ torque-radar = { path = "crates/radar" }
 torque-system = { path = "crates/system" }
 torque-proof = { path = "crates/proof" }
 torque-sweetspot = { path = "crates/sweetspot" }
+torque-queuezero = { path = "crates/queuezero" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

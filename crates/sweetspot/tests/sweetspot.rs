@@ -268,7 +268,10 @@ fn ssim_known_behaviour() {
     assert!(0.0 < lm && lm < lh, "{lm} {lh}");
     assert!(LumaImage::new(4, 4, vec![0.0; 16]).is_err());
     assert!(LumaImage::new(8, 8, vec![300.0; 64]).is_err());
-    assert!(perceptual_loss(&a, &img(|_, _| 0.0)).unwrap() > 0.5, "blank vs textured is a large loss");
+    assert!(
+        perceptual_loss(&a, &img(|_, _| 0.0)).unwrap() > 0.5,
+        "blank vs textured is a large loss"
+    );
 }
 
 fn cand(id: &str, lower: f64, loss: Option<f64>, proven: bool) -> Candidate {

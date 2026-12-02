@@ -4,6 +4,7 @@
 
 pub mod sim_bench;
 pub mod sim_platform;
+pub mod sim_queue;
 pub mod synth;
 
 use serde::{Deserialize, Serialize};

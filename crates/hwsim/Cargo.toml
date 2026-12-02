@@ -22,6 +22,7 @@ torque-journal.workspace = true
 
 [dev-dependencies]
 torque-stats.workspace = true
+torque-queuezero.workspace = true
 torque-radar.workspace = true
 torque-profiles.workspace = true
 torque-api.workspace = true

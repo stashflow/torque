@@ -1,0 +1,23 @@
+id: queue-zero
+name: Queue Zero
+tier: safe
+risk: R1
+matrix_refs: [3, 20]
+requires: []
+protected_title_policy: allowed
+extension_points: [probe, analyzer, actuator]
+actuators: [settings.file]
+metrics: [queue_depth_frames, latency_proxy_ms, rendered_fps]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/queuezero.rs: cap changes revert to baseline through the engine; settings.file contract in crates/sweetspot"
+kill_switch: true
+lab_protocol: docs/lab/queue-zero.md
+status: draft
+exit_criteria:
+  draft: "a verified frame-limit key for one game (LAB-SWEET-1) or a license-cleared vendor path"
+  simulated: "controller tests pass against the pipeline model"
+  lab: "LAB-LAT-1 photodiode receipts show lower input-to-photon latency with throughput within tolerance"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

@@ -1,0 +1,20 @@
+[package]
+name = "torque-queuezero"
+description = "Queue Zero: render-queue estimation, latency proxy, adaptive frame-cap controller (A3, P4)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+torque-stats.workspace = true
+torque-telemetry.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

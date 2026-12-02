@@ -696,6 +696,7 @@ dependencies = [
  "torque-policy",
  "torque-profiles",
  "torque-proof",
+ "torque-queuezero",
  "torque-radar",
  "torque-rules",
  "torque-signing",
@@ -762,6 +763,17 @@ dependencies = [
  "serde_json",
  "thiserror",
  "torque-policy",
+ "torque-stats",
+ "torque-telemetry",
+]
+
+[[package]]
+name = "torque-queuezero"
+version = "0.0.1"
+dependencies = [
+ "proptest",
+ "serde",
+ "thiserror",
  "torque-stats",
  "torque-telemetry",
 ]
