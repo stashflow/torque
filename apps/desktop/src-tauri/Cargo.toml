@@ -1,0 +1,19 @@
+[package]
+name = "torque-desktop"
+description = "Tauri 2 desktop shell. Simulator only: runs torque-service's Session/SimApp in-process (no named pipe yet, U-API-1); never touches real system state."
+version = "0.0.1"
+edition = "2021"
+license = "LicenseRef-Torque-Proprietary"
+publish = false
+
+# Standalone: keeps Tauri's dependency tree out of the root workspace and its
+# Cargo.lock until the UI stack is wired into CI and the license gate.
+[workspace]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+torque-service = { path = "../../../crates/service" }

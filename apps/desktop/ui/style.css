@@ -1,0 +1,28 @@
+/* Placeholder look: the visual design is not chosen yet. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; background: #f4f4f5; color: #18181b; }
+.banner { background: #fde68a; color: #713f12; padding: 6px 14px; font-weight: 600; }
+.layout { display: grid; grid-template-columns: 190px 1fr 300px; height: calc(100vh - 32px); }
+nav { background: #18181b; color: #fafafa; padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; }
+nav h1 { font-size: 18px; margin: 0 6px 12px; }
+nav button { background: none; color: inherit; border: 0; text-align: left; padding: 8px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+nav button:hover, nav button.active { background: #3f3f46; }
+nav .spacer { flex: 1; }
+nav button.danger { background: #7f1d1d; }
+main { padding: 18px 22px; overflow: auto; }
+aside { border-left: 1px solid #d4d4d8; padding: 14px; overflow: auto; background: #fff; }
+aside ol { padding-left: 18px; font: 12px/1.4 Consolas, monospace; }
+aside li { margin-bottom: 6px; word-break: break-word; }
+h2 { margin-top: 0; }
+main button { padding: 6px 12px; border: 1px solid #a1a1aa; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; margin: 4px 4px 4px 0; }
+main button:hover { background: #e4e4e7; }
+.cards { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.card { background: #fff; border: 1px solid #d4d4d8; border-radius: 8px; padding: 10px 14px; min-width: 150px; }
+.card .k { color: #71717a; font-size: 12px; }
+.card .v { font-size: 18px; font-weight: 600; }
+.item { background: #fff; border: 1px solid #d4d4d8; border-radius: 8px; padding: 10px 14px; margin: 6px 0; }
+.item code, pre { font: 12px Consolas, monospace; }
+pre { background: #fff; border: 1px solid #d4d4d8; border-radius: 8px; padding: 10px; white-space: pre-wrap; }
+.err { color: #b91c1c; }
+label { display: block; margin: 6px 0; }
+input { margin-left: 6px; width: 90px; }
