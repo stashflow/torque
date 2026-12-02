@@ -28,6 +28,7 @@ members = [
     "crates/license",
     "crates/service",
     "crates/guardian",
+    "crates/overlay",
 ]
 
 [workspace.package]
@@ -88,6 +89,7 @@ torque-library = { path = "crates/library" }
 torque-license = { path = "crates/license" }
 torque-service = { path = "crates/service" }
 torque-guardian = { path = "crates/guardian" }
+torque-overlay = { path = "crates/overlay" }
 libc = "=0.2.191"
 
 [workspace.lints.rust]

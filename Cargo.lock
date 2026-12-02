@@ -802,6 +802,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-overlay"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-policy",
+]
+
+[[package]]
 name = "torque-policy"
 version = "0.0.1"
 dependencies = [

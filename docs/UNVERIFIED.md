@@ -74,6 +74,10 @@ entry names the feature it gates; gated features stay disabled.
 | U-P5-2 | Stripe object fields used (`payment_intent`, `payment_status`, `customer_details.email`, `amount`, `amount_refunded`), from memory. | Stripe API reference; a test-mode event. | License creation and refund handling. | open |
 | U-P5-3 | Dockerfile / docker-compose / CI Postgres service: written, never built or run. The Postgres store itself is integration-tested against PostgreSQL 16.15 here. | First container build; first CI run. | Deployment. | open |
 | U-P5-4 | Config values: k-anonymity k, Rig Ladder minimum machines and quality tolerance have no defaults in production (main.ts requires them); test values are placeholders. | Owner/privacy review. | Telemetry release and equivalence claims. | open (owner) |
+| U-P6-1 | Capture API for the overlay tier (Windows.Graphics.Capture vs DXGI Desktop Duplication): latency, exclusive-fullscreen behaviour, and whether either is treated as process interaction by any anti-cheat. Nothing written. | Microsoft docs; LAB on the C5 PC; per-title anti-cheat review (docs/HARDENING.md §4). | All overlay capture. | open |
+| U-P6-2 | Licenses and redistribution terms of any vendor upscaler or frame-generation SDK (e.g. AMD FidelityFX). Not checked; no vendor SDK is used. | Vendor license texts. | Using any vendor upscaler instead of the reference path. | open |
+| U-P6-3 | Real added latency of frame generation on the C5 PC. The pacing module's one-rendered-interval figure is a model lower bound only. | LAB-LAT-1 with PresentMon latency columns. | Any latency number shown to users. | open |
+| U-P6-4 | Whether the CPU reference upscalers match a GPU shader implementation within tolerance (no shader exists). | GPU golden comparison once a shader is written. | Upscaler quality claims. | open |
 
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
