@@ -18,6 +18,8 @@ use std::sync::Mutex;
 use torque_service::{Session, SimApp};
 
 const RULES: &str = include_str!("../../../../features/rig-doctor/rules.json");
+/// Product strings keyed by why_key/advice_key; the single source of truth.
+const STRINGS_EN: &str = include_str!("../../../../resources/strings/en.json");
 
 /// A request line and where to send the reply lines.
 type Job = (String, Sender<Vec<String>>);
@@ -50,6 +52,26 @@ fn rpc(worker: tauri::State<'_, Worker>, method: String, params: Value) -> Resul
         .iter()
         .map(|l| serde_json::from_str(l).map_err(|e| e.to_string()))
         .collect()
+}
+
+/// Product strings (resources/strings/en.json) plus the advice key each
+/// rig-doctor rule points at, so the UI never hard-codes finding text.
+#[tauri::command]
+fn catalog() -> Result<Value, String> {
+    let strings: Value = serde_json::from_str(STRINGS_EN).map_err(|e| e.to_string())?;
+    let rules: Value = serde_json::from_str(RULES).map_err(|e| e.to_string())?;
+    let advice: serde_json::Map<String, Value> = rules["rules"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|r| {
+            Some((
+                r["id"].as_str()?.to_owned(),
+                r["action"]["advice_key"].clone(),
+            ))
+        })
+        .collect();
+    Ok(json!({"strings": strings, "advice_by_rule": advice, "version": env!("CARGO_PKG_VERSION")}))
 }
 
 fn start_session() -> Result<Session, String> {
@@ -108,7 +130,7 @@ fn main() {
     };
     tauri::Builder::default()
         .manage(worker)
-        .invoke_handler(tauri::generate_handler![rpc])
+        .invoke_handler(tauri::generate_handler![rpc, catalog])
         .run(tauri::generate_context!())
         .unwrap_or_else(|e| {
             eprintln!("torque-desktop: {e}");

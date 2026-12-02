@@ -2,59 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Torque (SIMULATOR)</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torque</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
 </head>
 <body>
-  <div class="banner">SIMULATOR &mdash; a simulated PC. Nothing here reads or changes your real system.</div>
-  <div class="layout">
-    <nav>
-      <h1>Torque</h1>
-      <button data-view="home" class="active">Status</button>
-      <button data-view="rig">Rig Doctor</button>
-      <button data-view="proof">Proof</button>
-      <button data-view="clean">Clean Sweep</button>
-      <button data-view="ledger">Ledger</button>
-      <div class="spacer"></div>
-      <button id="undo-all" class="danger">Undo Everything</button>
-    </nav>
-    <main>
-      <section id="view-home">
-        <h2>Status</h2>
-        <div id="state" class="cards"></div>
-        <button id="refresh-state">Refresh</button>
-      </section>
-      <section id="view-rig" hidden>
-        <h2>Rig Doctor</h2>
-        <button id="scan">Scan rig</button>
-        <h3>Findings</h3><div id="findings"></div>
-        <h3>Proposed fixes</h3><div id="proposals"></div>
-      </section>
-      <section id="view-proof" hidden>
-        <h2>Proof (A/B experiment)</h2>
-        <label>Simulated effect on frame time
-          <input id="effect" type="number" step="0.01" min="-0.5" max="0.5" value="-0.06"></label>
-        <label>Seed <input id="seed" type="number" min="1" value="1"></label>
-        <button id="run-exp">Run experiment</button>
-        <div id="receipt"></div>
-      </section>
-      <section id="view-clean" hidden>
-        <h2>Clean Sweep</h2>
-        <button id="clean-preview">Preview</button>
-        <div id="clean-items"></div>
-        <button id="clean-go" hidden>Quarantine selected</button>
-      </section>
-      <section id="view-ledger" hidden>
-        <h2>Ledger</h2>
-        <button id="ledger-refresh">Refresh</button>
-        <div id="ledger"></div>
-      </section>
-    </main>
-    <aside>
-      <h2>Events</h2>
-      <ol id="events"></ol>
-    </aside>
-  </div>
-  <script src="app.js"></script>
+  <div class="boot" id="boot"><div class="boot-inner"><svg class="brand-mark pulse" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1b2029"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#343d4b" stroke-width="2.6"/><path d="M16 7.5a8.5 8.5 0 0 1 8.3 10.3" fill="none" stroke="#ff7a1a" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="#e8ecf2"/></svg><span>Connecting to the Torque service</span></div></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

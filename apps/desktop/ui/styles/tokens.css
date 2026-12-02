@@ -1,0 +1,67 @@
+/* Design tokens. Every colour/space/radius in app.css comes from here. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: graphite, cool-neutral. */
+  --bg: #0b0d10;
+  --bg-raised: #111419;
+  --surface: #151920;
+  --surface-2: #1b2029;
+  --surface-3: #232a35;
+  --line: #262d38;
+  --line-strong: #343d4b;
+
+  /* Text. */
+  --text: #e8ecf2;
+  --text-2: #a7b0bf;
+  --text-3: #6f7a8c;
+
+  /* Brand accent: torque orange. Interactive emphasis only. */
+  --accent: #ff7a1a;
+  --accent-hover: #ff8f3d;
+  --accent-press: #e5680b;
+  --accent-soft: rgba(255, 122, 26, 0.12);
+  --accent-line: rgba(255, 122, 26, 0.35);
+  --on-accent: #1a0d02;
+
+  /* Semantic status. Never used decoratively. */
+  --ok: #3ccf8e;
+  --ok-soft: rgba(60, 207, 142, 0.12);
+  --warn: #f2c14e;
+  --warn-soft: rgba(242, 193, 78, 0.12);
+  --bad: #f2555a;
+  --bad-soft: rgba(242, 85, 90, 0.12);
+  --info: #5aa9ff;
+  --info-soft: rgba(90, 169, 255, 0.12);
+  --sim: #c9a2ff;
+  --sim-soft: rgba(201, 162, 255, 0.12);
+
+  /* Type. Native Windows 11 faces; no web fonts (CSP 'self', offline). */
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+  --fs-hero: 40px;
+
+  /* Space (4px grid), radius, elevation, motion. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-pill: 999px;
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --sidebar-w: 232px;
+  --drawer-w: 340px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-med: 0ms; }
+}
