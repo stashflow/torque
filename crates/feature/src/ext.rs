@@ -101,5 +101,8 @@ pub trait SettingsAdapter {
     /// Keys this adapter is allowed to change (from a verified profile pack).
     fn schema(&self) -> Vec<SettingsKey>;
     fn backup(&self, at: &SettingsLocation) -> Result<Vec<u8>, SettingsError>;
+    /// Checks that `next` differs from `current` only in schema keys with
+    /// allowed values (used by the journaled settings-file actuator).
+    fn validate_transition(&self, current: &[u8], next: &[u8]) -> Result<(), SettingsError>;
     fn restore(&self, at: &SettingsLocation, original: &[u8]) -> Result<(), SettingsError>;
 }

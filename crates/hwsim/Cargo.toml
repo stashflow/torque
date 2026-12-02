@@ -17,8 +17,11 @@ torque-feature.workspace = true
 torque-rules.workspace = true
 torque-telemetry.workspace = true
 torque-system.workspace = true
+torque-proof.workspace = true
+torque-journal.workspace = true
 
 [dev-dependencies]
+torque-stats.workspace = true
 torque-radar.workspace = true
 torque-profiles.workspace = true
 torque-api.workspace = true
@@ -28,7 +31,6 @@ torque-signing.workspace = true
 ed25519-dalek.workspace = true
 hex.workspace = true
 proptest.workspace = true
-torque-journal.workspace = true
 
 [lints]
 workspace = true

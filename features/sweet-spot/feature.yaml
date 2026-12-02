@@ -1,0 +1,23 @@
+id: sweet-spot
+name: Sweet Spot
+tier: safe
+risk: R1
+matrix_refs: [1, 24, 29]
+requires: []
+protected_title_policy: allowed
+extension_points: [settings_adapter, actuator, analyzer, advisor]
+actuators: [settings.file]
+metrics: [rendered_fps, lows, perceptual_loss]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/sweetspot/tests/sweetspot.rs: D3.6 contract for settings.file on real files"
+kill_switch: true
+lab_protocol: docs/lab/sweet-spot.md
+status: draft
+exit_criteria:
+  draft: "a verified settings fixture exists for at least one game (LAB-SWEET-1)"
+  simulated: "contract and Pareto tests pass with that fixture"
+  lab: "A/B receipts per setting on the owner's PC with image-quality scores"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

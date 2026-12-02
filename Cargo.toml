@@ -19,6 +19,8 @@ members = [
     "crates/telemetry",
     "crates/radar",
     "crates/system",
+    "crates/proof",
+    "crates/sweetspot",
 ]
 
 [workspace.package]
@@ -69,6 +71,8 @@ torque-contract = { path = "crates/contract" }
 torque-telemetry = { path = "crates/telemetry" }
 torque-radar = { path = "crates/radar" }
 torque-system = { path = "crates/system" }
+torque-proof = { path = "crates/proof" }
+torque-sweetspot = { path = "crates/sweetspot" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

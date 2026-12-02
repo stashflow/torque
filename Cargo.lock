@@ -695,9 +695,11 @@ dependencies = [
  "torque-killswitch",
  "torque-policy",
  "torque-profiles",
+ "torque-proof",
  "torque-radar",
  "torque-rules",
  "torque-signing",
+ "torque-stats",
  "torque-system",
  "torque-telemetry",
 ]
@@ -752,6 +754,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-proof"
+version = "0.0.1"
+dependencies = [
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "torque-policy",
+ "torque-stats",
+ "torque-telemetry",
+]
+
+[[package]]
 name = "torque-radar"
 version = "0.0.1"
 dependencies = [
@@ -796,6 +811,29 @@ dependencies = [
  "proptest",
  "serde",
  "thiserror",
+]
+
+[[package]]
+name = "torque-sweetspot"
+version = "0.0.1"
+dependencies = [
+ "hex",
+ "proptest",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "thiserror",
+ "torque-actuator",
+ "torque-capability",
+ "torque-contract",
+ "torque-feature",
+ "torque-journal",
+ "torque-policy",
+ "torque-profiles",
+ "torque-proof",
+ "torque-radar",
+ "torque-stats",
+ "torque-telemetry",
 ]
 
 [[package]]

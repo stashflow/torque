@@ -46,6 +46,10 @@ entry names the feature it gates; gated features stay disabled.
 | U-SYS-5 | Registry storage of GPU preference, MPO, HAGS, windowed-game optimizations: no official documentation found. | Further documentation search; owner decision on experiments. | Clean Lane toggles (refused while unverified). | open |
 | U-SYS-6 | Anti-cheat marker list (names from memory). Over-matching is safe; under-matching yields Unknown (still treated as protected). | Anti-cheat vendor docs; P8 per-anti-cheat review. | Protected-title classification precision. | open |
 
+| U-P3-1 | `native/bench/d3d11/bench_d3d11.cpp` (D3D11 device/swap chain, runtime D3DCompile of the HLSL, flip-discard present): written from the D3D11 API as remembered; never compiled. | LAB-BUILD-1 (`cmake --preset msvc-x64`), then run `torque_bench_d3d11 gpu-bound` with PresentMon. | Bench-rig calibration scenes. | open |
+| U-P3-2 | Default A/B design numbers (8 blocks, 5 s runs, 0.5 s warm-up, guard tolerances, thermal gate values in tests) are starting points, not calibrated. | P3 pilot on the owner's PC (A7.3). | Every receipt's power and false-positive rate. | open |
+| U-P3-3 | Fortnite settings file location and keys (`features/sweet-spot/fortnite.pack.json` is entirely unset). | LAB-SWEET-1. | Sweet Spot for Fortnite. | open (owner) |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

@@ -1,4 +1,7 @@
+#include "torque/bench/cpu_work.hpp"
 #include "torque/bench/scene_spec.hpp"
+
+#include <chrono>
 
 #include <cstdint>
 #include <cstdio>
@@ -75,9 +78,19 @@ void test_intent_round_trip() {
     expect(!torque::bench::parse_intent("fast").has_value(), "unknown intent rejected");
 }
 
+void test_cpu_work_spends_at_least_the_requested_time() {
+    const auto t0 = std::chrono::steady_clock::now();
+    const std::uint64_t a = torque::bench::spend_cpu(2000, 7);
+    const auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count();
+    expect(us >= 2000, "spend_cpu waits at least the requested microseconds");
+    expect(a != 7, "hash is mixed");
+    expect(torque::bench::spend_cpu(0, 7) == torque::bench::spend_cpu(0, 7), "zero work is deterministic");
+}
+
 }  // namespace
 
 int main() {
+    test_cpu_work_spends_at_least_the_requested_time();
     test_valid_spec_has_no_issues();
     test_invalid_fields_are_reported();
     test_splitmix_known_answer_and_determinism();

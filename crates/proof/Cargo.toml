@@ -1,0 +1,22 @@
+[package]
+name = "torque-proof"
+description = "A/B Proof: interleaved experiment runner, thermal gating, paired inference, receipts and the claims-enforcing report generator (A7)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+torque-policy.workspace = true
+torque-stats.workspace = true
+torque-telemetry.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

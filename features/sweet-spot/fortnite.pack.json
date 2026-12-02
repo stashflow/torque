@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "pack_id": "games.fortnite",
+  "pack_version": 1,
+  "description": "Fortnite settings adapter data. Everything is unset: the path and keys must come from a GameUserSettings.ini the owner copies from a real install (LAB-SWEET-1). Nothing here is guessed.",
+  "entries": [
+    {
+      "key": "game.fortnite.settings_path",
+      "value": {
+        "status": "unset",
+        "missing": "Owner to supply the real file location on their install."
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Placeholder until the owner supplies a verified settings file from a real install (P3 task)."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": "fortnite",
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "game.fortnite.settings",
+      "value": {
+        "status": "unset",
+        "missing": "Owner to supply a real GameUserSettings.ini; keys and allowed values are then derived from it and verified in game."
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Placeholder until the owner supplies a verified settings file from a real install (P3 task)."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-01"
+      },
+      "applies_to": {
+        "title": "fortnite",
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}

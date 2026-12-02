@@ -12,4 +12,5 @@ nothing beyond its row (A7.5, D3.1), and copy is screened by
 | `power-steward` | Safe | R2 | Simulated | diagnostic_only |
 | `quiet-mode` | Safe | R1 | Simulated | diagnostic_only |
 | `rig-doctor` | Safe | R2 | Simulated | diagnostic_only |
+| `sweet-spot` | Safe | R1 | Draft | diagnostic_only |
 | `toy-refresh-fix` | Safe | R1 | Simulated | diagnostic_only |
