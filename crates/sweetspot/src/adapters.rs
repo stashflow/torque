@@ -62,12 +62,17 @@ fn read_capped(p: &Path) -> Result<Vec<u8>, SettingsError> {
 }
 
 /// Writes via a sibling temp file and rename, so a crash never leaves a
-/// half-written settings file.
+/// half-written settings file. Writes and flushes through one writable
+/// handle: on Windows `sync_all` (FlushFileBuffers) fails with
+/// ERROR_ACCESS_DENIED on a read-only handle.
 fn write_atomic(p: &Path, bytes: &[u8]) -> Result<(), SettingsError> {
+    use std::io::Write;
     let tmp = p.with_extension("torque-tmp");
-    std::fs::write(&tmp, bytes).map_err(io)?;
-    std::fs::File::open(&tmp)
-        .and_then(|f| f.sync_all())
+    std::fs::File::create(&tmp)
+        .and_then(|mut f| {
+            f.write_all(bytes)?;
+            f.sync_all()
+        })
         .map_err(io)?;
     std::fs::rename(&tmp, p).map_err(io)
 }
