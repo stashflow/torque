@@ -19,6 +19,7 @@ pub mod domain {
     pub const PROFILE_PACK: &[u8] = b"torque-profile-pack-v1\0";
     pub const RULE_PACK: &[u8] = b"torque-rule-pack-v1\0";
     pub const KILL_SWITCH: &[u8] = b"torque-killswitch-v1\0";
+    pub const UPDATE_MANIFEST: &[u8] = b"torque-update-v1\0";
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

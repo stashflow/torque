@@ -712,6 +712,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-guardian"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "torque-signing",
+]
+
+[[package]]
 name = "torque-hwsim"
 version = "0.0.1"
 dependencies = [
@@ -875,6 +889,7 @@ dependencies = [
  "torque-api",
  "torque-capability",
  "torque-cleansweep",
+ "torque-guardian",
  "torque-hwsim",
  "torque-journal",
  "torque-policy",

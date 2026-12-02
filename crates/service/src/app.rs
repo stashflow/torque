@@ -67,6 +67,9 @@ pub struct SimApp {
     events: Rc<RefCell<Vec<Event>>>,
     sandbox: PathBuf,
     clean_candidates: BTreeMap<String, (PathBuf, String)>,
+    /// Set by the crash-loop breaker (D1.7): every change was undone and
+    /// nothing new may be applied until the user re-enables.
+    breaker_tripped: bool,
 }
 
 impl std::fmt::Debug for SimApp {
@@ -139,6 +142,7 @@ impl SimApp {
             events: Rc::new(RefCell::new(Vec::new())),
             sandbox,
             clean_candidates: BTreeMap::new(),
+            breaker_tripped: false,
         })
     }
 
@@ -174,7 +178,31 @@ impl SimApp {
         }
     }
 
+    /// Crash-loop breaker tripped: undo everything and refuse new changes.
+    pub fn trip_breaker(&mut self) -> Result<(), String> {
+        self.breaker_tripped = true;
+        self.engine
+            .undo_everything()
+            .map(|_| ())
+            .map_err(|e| e.to_string())
+    }
+
+    pub fn breaker_tripped(&self) -> bool {
+        self.breaker_tripped
+    }
+
     pub fn call(&mut self, method: Method, params: &Value) -> Result<Value, RpcError> {
+        if self.breaker_tripped
+            && matches!(
+                method,
+                Method::ChangeApply | Method::ExperimentRun | Method::CleanQuarantine
+            )
+        {
+            return Err(err(
+                ErrorCode::SafeModeActive,
+                "optimizations are disabled after repeated failed starts; re-enable them first",
+            ));
+        }
         match method {
             Method::SessionHello => Err(err(
                 ErrorCode::InvalidRequest,

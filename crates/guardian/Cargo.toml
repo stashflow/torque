@@ -1,0 +1,23 @@
+[package]
+name = "torque-guardian"
+description = "Guardian: crash-loop breaker (D1.7) and signed update manifests with staged rollout (D1.6, D1.9)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+torque-signing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+ed25519-dalek.workspace = true
+
+[lints]
+workspace = true

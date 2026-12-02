@@ -372,3 +372,26 @@ fn real_binary_over_a_unix_socket_requires_the_token() {
     let _ = child.kill();
     let _ = child.wait();
 }
+
+#[test]
+fn tripped_breaker_refuses_new_changes() {
+    let dir = tempfile::tempdir().unwrap();
+    let rules = std::fs::read_to_string(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../features/rig-doctor/rules.json"
+    ))
+    .unwrap();
+    let mut app = torque_service::SimApp::new(dir.path(), &rules).unwrap();
+    app.trip_breaker().unwrap();
+    assert!(app.breaker_tripped());
+    let e = app
+        .call(
+            torque_api::Method::ChangeApply,
+            &serde_json::json!({"proposal_id": "x"}),
+        )
+        .unwrap_err();
+    assert_eq!(e.code, torque_api::ErrorCode::SafeModeActive);
+    assert!(app
+        .call(torque_api::Method::ServiceGetState, &serde_json::json!({}))
+        .is_ok());
+}

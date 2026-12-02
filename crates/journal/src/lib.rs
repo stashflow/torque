@@ -11,10 +11,11 @@
 //!   missing only its newline, repaired) and reported. Every other defect
 //!   fails closed with [`JournalError::Integrity`].
 //! * Known limit: a hash chain alone cannot detect removal of whole records
-//!   from the *end* of the file. Anchoring the head hash elsewhere is tracked
-//!   for the threat model (P2, docs/THREATS.md).
+//!   from the *end* of the file; [`anchor`] detects it when the head is
+//!   anchored in a second store (the store itself is U-JRN-3).
 //! * Replay is a pure fold ([`replay`]) from records to [`JournalState`].
 
+pub mod anchor;
 pub mod ledger;
 mod record;
 mod replay;
