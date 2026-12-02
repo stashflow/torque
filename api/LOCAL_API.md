@@ -1,4 +1,4 @@
-# Torque local API — v1.0 (schema only; transport arrives in P13)
+# Torque local API — v1.1
 
 Source of truth: `crates/api` (Rust types). Golden messages: `api/examples/v1/`.
 Every golden file must deserialize and round-trip forever; a new minor version
@@ -17,7 +17,18 @@ so a minor version that adds fields must also be negotiated (below).
 the server accepts iff the majors match and the server's minor ≥ the
 client's. Minor versions only add optional fields, methods and event types.
 
-## Methods (v1.0)
+## Implementation (P13)
+
+`crates/service`: `Session` (transport-independent, newline-delimited
+JSON-RPC), per-install token (32 random bytes, file mode 0600, compared in
+constant time) required by `session.hello` before anything else, version
+negotiation, events pushed as `event` notifications before each response,
+and a `Timeline` that records every line for deterministic replay. Simulator
+backend `SimApp` runs the real engine, Rig Doctor, A/B Proof and Clean Sweep
+over simulated state; all events are `simulated`. Transport: Unix-domain
+socket (dev). Windows named pipe: not written (U-API-1).
+
+## Methods (v1.0, plus v1.1 additions below)
 
 | Method | Mutating | Summary |
 |---|---|---|
@@ -29,6 +40,9 @@ client's. Minor versions only add optional fields, methods and event types.
 | `undo.everything` | yes | Revert all active transactions newest-first; returns failures |
 | `safe_mode.exit` | yes | User re-enables optimizations |
 | `events.subscribe` | no | Start the event stream |
+
+v1.1 adds: `rig.scan`, `change.apply` (proposal id), `experiment.run`,
+`clean.preview`, `clean.quarantine` (restore = `txn.revert`).
 
 Error codes: JSON-RPC reserved codes, plus `-32001` version rejected,
 `-32002` not authorized, `-32003` Safe Mode active, `-32004` tier denied.

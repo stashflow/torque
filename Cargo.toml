@@ -26,6 +26,7 @@ members = [
     "crates/diagnostics",
     "crates/library",
     "crates/license",
+    "crates/service",
 ]
 
 [workspace.package]
@@ -84,6 +85,7 @@ torque-cleansweep = { path = "crates/cleansweep" }
 torque-diagnostics = { path = "crates/diagnostics" }
 torque-library = { path = "crates/library" }
 torque-license = { path = "crates/license" }
+torque-service = { path = "crates/service" }
 libc = "=0.2.191"
 
 [workspace.lints.rust]

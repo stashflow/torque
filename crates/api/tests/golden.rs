@@ -69,6 +69,28 @@ fn v1_examples_deserialize_and_round_trip() {
 }
 
 #[test]
+fn v1_1_examples_round_trip_and_v1_0_still_parses() {
+    for v in ["v1", "v1.1"] {
+        for (name, value) in examples(v) {
+            let ok = match name.split('.').next().unwrap() {
+                "request" => serde_json::from_value::<Request>(value).is_ok(),
+                "response" => serde_json::from_value::<Response>(value).is_ok(),
+                "event" => serde_json::from_value::<Event>(value).is_ok(),
+                _ => false,
+            };
+            assert!(ok, "{v}/{name}");
+        }
+    }
+    for e in METHOD_CATALOG.iter().filter(|e| e.since_minor > 0) {
+        assert!(
+            e.since_minor <= SERVER_API_VERSION.minor,
+            "{} newer than the server",
+            e.name
+        );
+    }
+}
+
+#[test]
 fn unknown_fields_and_event_types_are_rejected() {
     let bad: Result<Event, _> =
         serde_json::from_str(r#"{"type":"license_state","state":"x","surprise":1}"#);

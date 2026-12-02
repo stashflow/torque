@@ -6,7 +6,7 @@ pub struct ApiVersion {
     pub minor: u16,
 }
 
-pub const SERVER_API_VERSION: ApiVersion = ApiVersion { major: 1, minor: 0 };
+pub const SERVER_API_VERSION: ApiVersion = ApiVersion { major: 1, minor: 1 };
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "result", rename_all = "snake_case")]

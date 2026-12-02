@@ -862,6 +862,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-service"
+version = "0.0.1"
+dependencies = [
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "torque-actuator",
+ "torque-api",
+ "torque-capability",
+ "torque-cleansweep",
+ "torque-hwsim",
+ "torque-journal",
+ "torque-policy",
+ "torque-proof",
+ "torque-rules",
+ "torque-stats",
+ "torque-system",
+ "torque-telemetry",
+]
+
+[[package]]
 name = "torque-signing"
 version = "0.0.1"
 dependencies = [
