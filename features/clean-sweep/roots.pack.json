@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "pack_id": "clean.roots",
+  "pack_version": 1,
+  "description": "Clean Sweep allowlisted roots (D2.1 rule 3). Only verified roots are scanned. min_age_days values are owner-tunable defaults, not measurements.",
+  "entries": [
+    {
+      "key": "clean.root.user_temp",
+      "value": {
+        "status": "verified",
+        "value": {
+          "template": "{temp}",
+          "min_age_days": 7
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "vendor_documentation",
+          "reference": "{temp} is resolved with Rust std::env::temp_dir, documented as GetTempPath2/GetTempPath on Windows."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "clean.root.torque_logs",
+      "value": {
+        "status": "verified",
+        "value": {
+          "template": "{torque_logs}",
+          "min_age_days": 14
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "vendor_documentation",
+          "reference": "Torque's own log directory (we own it)."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "clean.root.crash_dumps",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "template": "{localappdata}\\CrashDumps",
+          "min_age_days": 14
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Commonly reported WER local dump folder; Microsoft documentation not re-read in this session."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "clean.root.thumbnail_cache",
+      "value": {
+        "status": "unverified",
+        "value": {
+          "template": "{localappdata}\\Microsoft\\Windows\\Explorer",
+          "min_age_days": 30
+        }
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Undocumented location; would also need a file-name filter (thumbcache_*). Not scanned."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "clean.root.browser_caches",
+      "value": {
+        "status": "unset",
+        "missing": "Per-browser cache paths need verification and per-browser opt-in (D2.1 rule 6)."
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Not implemented."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    },
+    {
+      "key": "clean.root.launcher_caches",
+      "value": {
+        "status": "unset",
+        "missing": "Launcher download-cache paths need verification; game installs and saves are never included."
+      },
+      "provenance": {
+        "source": {
+          "kind": "assumption",
+          "rationale": "Not implemented."
+        },
+        "recorded_by": "builder",
+        "recorded_on": "2026-12-02"
+      },
+      "applies_to": {
+        "title": null,
+        "game_build": null,
+        "driver": null,
+        "os_build": null
+      }
+    }
+  ]
+}

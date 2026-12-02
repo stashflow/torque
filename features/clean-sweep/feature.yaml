@@ -1,0 +1,23 @@
+id: clean-sweep
+name: Clean Sweep
+tier: safe
+risk: R1
+matrix_refs: []
+requires: [fs_enumerate]
+protected_title_policy: allowed
+extension_points: [probe, actuator, advisor]
+actuators: [clean.quarantine]
+metrics: [bytes_quarantined, bytes_freed_measured, restore_success_rate]
+claims_allowed: [disk_space_freed_measured]
+rollback_test: "crates/cleansweep/tests/cleansweep.rs: D3.6 contract for clean.quarantine; byte-identical restore"
+kill_switch: true
+lab_protocol: docs/lab/clean-sweep.md
+status: simulated
+exit_criteria:
+  draft: "spec reviewed; platform facts listed"
+  simulated: "D2.1 test matrix passes"
+  lab: "LAB-CS-1 on a lab VM and the owner's PC"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

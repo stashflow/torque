@@ -22,6 +22,7 @@ pub const KNOWN_ACTUATORS: &[&str] = &[
     "service.quiesce",
     "process.cpu_sets",
     "settings.file",
+    "clean.quarantine",
 ];
 
 pub fn known_actuators() -> BTreeSet<String> {

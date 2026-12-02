@@ -29,6 +29,7 @@ pub struct JournalState {
     pub open_session: Option<SessionId>,
     pub active: BTreeMap<TxnId, ActiveTxn>,
     pub reverted: BTreeSet<TxnId>,
+    pub finalized: BTreeSet<TxnId>,
     pub quarantined: BTreeSet<QuarantineScope>,
     pub safe_mode: bool,
     pub next_txn_id: TxnId,
@@ -36,6 +37,9 @@ pub struct JournalState {
     /// Records whose referenced txn did not exist when they appeared. A
     /// well-behaved writer never produces these; they are surfaced, not hidden.
     pub orphan_record_seqs: Vec<u64>,
+    /// Irreversible operations begun but not ended (crash window).
+    pub pending_irreversible: BTreeMap<u64, String>,
+    pub next_irreversible_id: u64,
 }
 
 impl JournalState {
@@ -65,7 +69,10 @@ pub fn replay(records: &[ChainedRecord]) -> JournalState {
             }
             RecordBody::TxnBegin(begin) => {
                 st.next_txn_id = st.next_txn_id.max(begin.txn_id.saturating_add(1));
-                if st.active.contains_key(&begin.txn_id) || st.reverted.contains(&begin.txn_id) {
+                if st.active.contains_key(&begin.txn_id)
+                    || st.reverted.contains(&begin.txn_id)
+                    || st.finalized.contains(&begin.txn_id)
+                {
                     st.orphan_record_seqs.push(rec.seq);
                 } else {
                     st.active.insert(
@@ -111,6 +118,24 @@ pub fn replay(records: &[ChainedRecord]) -> JournalState {
             }
             RecordBody::QuarantineLifted { scope, .. } => {
                 st.quarantined.remove(scope);
+            }
+            RecordBody::TxnFinalized { txn_id, .. } => {
+                if st.active.remove(txn_id).is_some() {
+                    st.finalized.insert(*txn_id);
+                } else {
+                    st.orphan_record_seqs.push(rec.seq);
+                }
+            }
+            RecordBody::IrreversibleBegin {
+                op_id, description, ..
+            } => {
+                st.next_irreversible_id = st.next_irreversible_id.max(op_id.saturating_add(1));
+                st.pending_irreversible.insert(*op_id, description.clone());
+            }
+            RecordBody::IrreversibleEnd { op_id, .. } => {
+                if st.pending_irreversible.remove(op_id).is_none() {
+                    st.orphan_record_seqs.push(rec.seq);
+                }
             }
             RecordBody::SafeModeEntered { .. } => st.safe_mode = true,
             RecordBody::SafeModeExited { .. } => st.safe_mode = false,

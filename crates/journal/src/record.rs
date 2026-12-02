@@ -90,6 +90,27 @@ pub enum RecordBody {
     SafeModeExited {
         at: UnixMillis,
     },
+    /// The change became permanent by explicit user action (Clean Sweep
+    /// purge of a quarantined item); it leaves the active set.
+    TxnFinalized {
+        txn_id: TxnId,
+        reason: String,
+        at: UnixMillis,
+    },
+    /// Durable intent to perform an irreversible operation (only Clean Sweep
+    /// purge exists). Written before the operation; policy-checked.
+    IrreversibleBegin {
+        op_id: u64,
+        description: String,
+        at: UnixMillis,
+    },
+    /// Outcome of an irreversible operation: "done", "failed: …", or
+    /// "interrupted" (recorded at startup after a crash).
+    IrreversibleEnd {
+        op_id: u64,
+        outcome: String,
+        at: UnixMillis,
+    },
 }
 
 /// A record together with its position in the hash chain.

@@ -1,0 +1,23 @@
+id: app-radar
+name: App Radar
+tier: safe
+risk: R0
+matrix_refs: []
+requires: [fs_enumerate]
+protected_title_policy: allowed
+extension_points: [probe, analyzer]
+actuators: []
+metrics: [findings_count]
+claims_allowed: [diagnostic_only]
+rollback_test: "n/a (R0)"
+kill_switch: true
+lab_protocol: docs/lab/app-radar.md
+status: simulated
+exit_criteria:
+  draft: "spec reviewed; platform facts listed"
+  simulated: "D2.1 test matrix passes"
+  lab: "LAB-CS-1 on a lab VM and the owner's PC"
+  beta: "beta revert/regression rates below thresholds"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

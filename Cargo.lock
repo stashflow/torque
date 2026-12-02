@@ -631,6 +631,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-cleansweep"
+version = "0.0.1"
+dependencies = [
+ "hex",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "torque-actuator",
+ "torque-capability",
+ "torque-contract",
+ "torque-journal",
+ "torque-policy",
+ "torque-profiles",
+ "windows",
+]
+
+[[package]]
 name = "torque-contract"
 version = "0.0.1"
 dependencies = [

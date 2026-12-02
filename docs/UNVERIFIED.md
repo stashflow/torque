@@ -54,6 +54,12 @@ entry names the feature it gates; gated features stay disabled.
 | U-P4-2 | Detection/enablement of in-game Reflex / Anti-Lag 2 / XeLL: not implemented. PresentMon has a verified `--track_pc_latency` flag (PC Latency events) that could detect Reflex-instrumented games; Torque's runner does not pass it yet. Anti-Lag 2 and XeLL detection need game settings keys (unset). | PresentMon source for the PC Latency provider; per-game settings files. | Queue Zero's in-game low-latency detection. | open |
 | U-P4-3 | Vendor driver frame limiters / low-latency modes (AMD Chill/Anti-Lag via ADLX, NVIDIA via NVAPI, Intel via IGCL): license-gated (U-LIC-1..3). | Owner license decision. | Vendor cap path. | blocked (owner) |
 
+| U-CS-1 | Clean Sweep root locations other than user temp and Torque logs (crash dumps, thumbnail cache, browser and launcher caches): unverified/unset, so never scanned. | Microsoft and vendor docs; LAB-CS-1. | Clean Sweep coverage. | open |
+| U-CS-2 | Exclusion component names (shader caches, update caches, saves, sync folders), from memory; over-matching only skips more. | Vendor docs; owner's folder listings. | Clean Sweep safety. | open |
+| U-CS-3 | Windows in-use check via exclusive open (`share_mode(0)`); type-checked only. | LAB-CS-1 with a file held open. | Skipping locked files on Windows. | open |
+| U-CS-4 | Shell recycle-bin deletion for Space Map: not implemented (IFileOperation semantics unverified). | Microsoft docs. | Space Map deletion (read-only meanwhile). | open |
+| U-CS-5 | Volume free-space measurement on Windows (`GetDiskFreeSpaceExW`): type-checked only; Linux `statvfs` exercised in tests. | LAB-CS-1. | "Freed" figure on Windows. | open |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

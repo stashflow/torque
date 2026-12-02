@@ -23,6 +23,7 @@ P0B work.
 | `thiserror` | 2.0.21 | Error derive macros | MIT OR Apache-2.0 | declared; both license files present | LINK | yes |
 | `serde_yaml_ng` | 0.10.0 | Parses bundled `feature.yaml` manifests (never remote data) | MIT | declared; LICENSE opened, MIT text | LINK | yes |
 | `windows` | 0.101.0 | Win32/DXGI bindings for the Windows probes (`torque-telemetry`, Windows only); signatures come from Microsoft's API metadata | MIT OR Apache-2.0 | declared; license-mit and license-apache-2.0 present in package | LINK | yes (Windows) |
+| `libc` | 0.2.191 | `statvfs` for measured free space in Clean Sweep (Unix builds only) | MIT OR Apache-2.0 | declared; LICENSE-MIT and LICENSE-APACHE present | LINK | dev/Linux only |
 | `proptest` | 1.12.0 | Property tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 | `tempfile` | 3.27.0 | Temp dirs in tests (dev only) | MIT OR Apache-2.0 | declared; both license files present | LINK | no |
 

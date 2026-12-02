@@ -18,6 +18,8 @@ pub enum LedgerStatus {
     Reverted,
     /// A revert failed; manual action may be needed.
     RevertFailed,
+    /// Made permanent by explicit user action (purged); cannot be undone.
+    Finalized,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -84,6 +86,14 @@ pub fn build_ledger(records: &[ChainedRecord]) -> Vec<LedgerEntry> {
             RecordBody::TxnReverted { txn_id, reason, at } => {
                 if let Some(e) = entries.get_mut(txn_id) {
                     e.status = LedgerStatus::Reverted;
+                    e.status_detail = Some(reason.clone());
+                    e.status_at = *at;
+                    e.undo_token = None;
+                }
+            }
+            RecordBody::TxnFinalized { txn_id, reason, at } => {
+                if let Some(e) = entries.get_mut(txn_id) {
+                    e.status = LedgerStatus::Finalized;
                     e.status_detail = Some(reason.clone());
                     e.status_at = *at;
                     e.undo_token = None;

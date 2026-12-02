@@ -22,6 +22,7 @@ members = [
     "crates/proof",
     "crates/sweetspot",
     "crates/queuezero",
+    "crates/cleansweep",
 ]
 
 [workspace.package]
@@ -46,6 +47,7 @@ windows = { version = "=0.101.0", features = [
     "Win32_Graphics_Dxgi",
     "Win32_Graphics_Gdi",
     "Win32_Security",
+    "Win32_Storage_FileSystem",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_Memory",
     "Win32_System_Registry",
@@ -75,6 +77,8 @@ torque-system = { path = "crates/system" }
 torque-proof = { path = "crates/proof" }
 torque-sweetspot = { path = "crates/sweetspot" }
 torque-queuezero = { path = "crates/queuezero" }
+torque-cleansweep = { path = "crates/cleansweep" }
+libc = "=0.2.191"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

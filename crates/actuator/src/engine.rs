@@ -139,6 +139,9 @@ pub struct StartupReport {
     pub crashed_session: Option<SessionId>,
     pub recovery: Option<UndoReport>,
     pub safe_mode: bool,
+    /// Irreversible operations interrupted by a crash (id, description); the
+    /// caller must re-check their effect. They are closed as "interrupted".
+    pub interrupted_irreversible: Vec<(u64, String)>,
 }
 
 /// Owns the journal and actuators; the only path by which state changes.
@@ -202,6 +205,20 @@ impl<S: Storage> Engine<S> {
             })?;
             recovery = Some(report);
         }
+        let pending: Vec<(u64, String)> = engine
+            .journal
+            .state()
+            .pending_irreversible
+            .into_iter()
+            .collect();
+        for (op_id, _) in &pending {
+            let at = engine.clock.now();
+            engine.journal.append(RecordBody::IrreversibleEnd {
+                op_id: *op_id,
+                outcome: "interrupted".into(),
+                at,
+            })?;
+        }
         let safe_mode = engine.journal.state().safe_mode;
         Ok((
             engine,
@@ -210,6 +227,7 @@ impl<S: Storage> Engine<S> {
                 crashed_session: plan.crashed_session,
                 recovery,
                 safe_mode,
+                interrupted_irreversible: pending,
             },
         ))
     }
@@ -434,6 +452,70 @@ impl<S: Storage> Engine<S> {
             }
         };
         Ok(outcome)
+    }
+
+    /// Performs an operation that cannot be undone (Clean Sweep purge only).
+    /// The policy engine must accept the descriptor; an intent record is
+    /// durable before `op` runs and the outcome is journaled after.
+    pub fn irreversible(
+        &mut self,
+        descriptor: &torque_policy::ActionDescriptor,
+        tier: crate::Tier,
+        description: &str,
+        op: impl FnOnce() -> Result<(), String>,
+    ) -> Result<u64, EngineError> {
+        self.session.ok_or(EngineError::NoSession)?;
+        if self.journal.state().safe_mode {
+            return Err(EngineError::SafeMode);
+        }
+        torque_policy::check(descriptor, tier.as_policy_tier())
+            .map_err(EngineError::PolicyViolation)?;
+        let op_id = self.journal.state().next_irreversible_id;
+        let at = self.clock.now();
+        self.journal.append(RecordBody::IrreversibleBegin {
+            op_id,
+            description: description.to_owned(),
+            at,
+        })?;
+        let outcome = match op() {
+            Ok(()) => "done".to_owned(),
+            Err(e) => format!("failed: {e}"),
+        };
+        let failed = outcome != "done";
+        let at = self.clock.now();
+        self.journal.append(RecordBody::IrreversibleEnd {
+            op_id,
+            outcome: outcome.clone(),
+            at,
+        })?;
+        if failed {
+            return Err(EngineError::Precondition(outcome));
+        }
+        Ok(op_id)
+    }
+
+    /// Makes an active transaction permanent through an irreversible
+    /// operation (Clean Sweep purge of a quarantined item). The transaction
+    /// is finalized only if the operation succeeds.
+    pub fn finalize_irreversibly(
+        &mut self,
+        txn_id: TxnId,
+        descriptor: &torque_policy::ActionDescriptor,
+        tier: crate::Tier,
+        description: &str,
+        op: impl FnOnce() -> Result<(), String>,
+    ) -> Result<u64, EngineError> {
+        if !self.journal.state().active.contains_key(&txn_id) {
+            return Err(EngineError::UnknownTxn(txn_id));
+        }
+        let op_id = self.irreversible(descriptor, tier, description, op)?;
+        let at = self.clock.now();
+        self.journal.append(RecordBody::TxnFinalized {
+            txn_id,
+            reason: description.to_owned(),
+            at,
+        })?;
+        Ok(op_id)
     }
 
     /// Reverts one active transaction. Newer active transactions on the same

@@ -1,0 +1,39 @@
+[package]
+name = "torque-cleansweep"
+description = "Clean Sweep batch: allowlisted junk scan, journaled quarantine, irreversible purge, Space Map, Twin Finder, Registry/App Radar (D2.1, P12)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+torque-actuator.workspace = true
+torque-capability.workspace = true
+torque-journal.workspace = true
+torque-policy.workspace = true
+torque-profiles.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true }
+
+[dev-dependencies]
+tempfile.workspace = true
+torque-contract.workspace = true
+
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+float_cmp = "warn"
