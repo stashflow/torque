@@ -27,13 +27,14 @@ Prerequisites: Rust via rustup, Visual Studio 2022 with the "Desktop
 development with C++" workload, CMake ≥ 3.25, Node ≥ 22.18, Python 3.
 
 ```powershell
-git clone <repo> torque; cd torque
+git clone -b claude/torque-master-build-prompt-x5odns https://github.com/stashflow/torque torque; cd torque
 cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
+cd native
 cmake --preset msvc-x64
 cmake --build --preset msvc-x64-release
 ctest --preset msvc-x64-release
-cd cloud; npm ci; npm run typecheck; npm test; cd ..
+cd ..\cloud; npm ci; npm run typecheck; npm test; cd ..
 python tools/check_licenses.py
 ```
 
