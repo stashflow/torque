@@ -1,0 +1,23 @@
+id: startup-steward
+name: Startup Steward
+tier: safe
+risk: R1
+matrix_refs: []
+requires: []
+protected_title_policy: allowed
+extension_points: [probe, actuator, advisor]
+actuators: [startup.run_entry]
+metrics: [findings_count]
+claims_allowed: [diagnostic_only]
+rollback_test: "crates/hwsim/tests/housekeeping.rs: D3.6 contract for startup.run_entry"
+kill_switch: true
+lab_protocol: docs/lab/housekeeping.md
+status: simulated
+exit_criteria:
+  draft: "rules reviewed; facts listed"
+  simulated: "rule-pack contract passes"
+  lab: "LAB-HK-1 facts compared on the owner's PC"
+  beta: "beta false-positive rate below threshold"
+demotion:
+  max_revert_rate: null
+  max_regression_rate: null

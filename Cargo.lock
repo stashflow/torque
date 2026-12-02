@@ -766,6 +766,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-library"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "torque-policy"
 version = "0.0.1"
 dependencies = [
@@ -891,6 +900,7 @@ dependencies = [
  "thiserror",
  "torque-actuator",
  "torque-capability",
+ "torque-journal",
  "torque-policy",
  "torque-profiles",
  "torque-rules",

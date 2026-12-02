@@ -12,7 +12,16 @@ nothing beyond its row (A7.5, D3.1), and copy is screened by
 | `clean-lane` | Safe | R2 | Draft | diagnostic_only |
 | `clean-sweep` | Safe | R1 | Simulated | disk_space_freed_measured |
 | `crash-coach` | Safe | R0 | Simulated | diagnostic_only |
+| `display-doctor` | Safe | R0 | Simulated | diagnostic_only |
+| `driver-doctor` | Safe | R0 | Simulated | diagnostic_only |
+| `heat-guard` | Safe | R0 | Simulated | diagnostic_only |
 | `hybrid-steer` | Safe | R1 | Draft | diagnostic_only |
+| `launch-sentinel` | Safe | R0 | Simulated | diagnostic_only |
+| `library-radar` | Safe | R0 | Simulated | diagnostic_only |
+| `maintenance-window` | Safe | R0 | Simulated | diagnostic_only |
+| `memory-mentor` | Safe | R0 | Simulated | diagnostic_only |
+| `peripheral-radar` | Safe | R0 | Simulated | diagnostic_only |
+| `playlists` | Safe | R2 | Simulated | diagnostic_only |
 | `power-steward` | Safe | R2 | Simulated | diagnostic_only |
 | `queue-zero` | Safe | R1 | Draft | diagnostic_only |
 | `quiet-mode` | Safe | R1 | Simulated | diagnostic_only |
@@ -23,6 +32,8 @@ nothing beyond its row (A7.5, D3.1), and copy is screened by
 | `side-panel` | Safe | R0 | Simulated | diagnostic_only |
 | `space-map` | Safe | R0 | Simulated | diagnostic_only |
 | `stability-sentinel` | Safe | R0 | Simulated | diagnostic_only |
+| `startup-steward` | Safe | R1 | Simulated | diagnostic_only |
+| `storage-steward` | Safe | R0 | Simulated | diagnostic_only |
 | `stutter-map` | Safe | R0 | Simulated | diagnostic_only |
 | `sweet-spot` | Safe | R1 | Draft | diagnostic_only |
 | `toy-refresh-fix` | Safe | R1 | Simulated | diagnostic_only |

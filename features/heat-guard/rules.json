@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "pack_id": "heat-guard",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "heat-guard.gpu_near_limit",
+      "feature_id": "heat-guard",
+      "condition": "gpu.temp_c >= gpu.temp_limit_c - 5",
+      "finding": {
+        "severity": "warning",
+        "why_key": "finding.heat-guard.gpu_near_limit",
+        "evidence": [
+          "gpu.temp_c",
+          "gpu.temp_limit_c"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.heat.airflow"
+      }
+    },
+    {
+      "id": "heat-guard.cpu_throttling",
+      "feature_id": "heat-guard",
+      "condition": "cpu.thermal_throttling",
+      "finding": {
+        "severity": "warning",
+        "why_key": "finding.heat-guard.cpu_throttling",
+        "evidence": [
+          "cpu.thermal_throttling"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.heat.cpu_cooling"
+      }
+    }
+  ]
+}

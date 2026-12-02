@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "pack_id": "display-doctor",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "display-doctor.refresh_below_max",
+      "feature_id": "display-doctor",
+      "condition": "display.refresh_hz < display.max_refresh_hz_at_resolution",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.display-doctor.refresh_below_max",
+        "evidence": [
+          "display.refresh_hz",
+          "display.max_refresh_hz_at_resolution"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.display.max_refresh"
+      }
+    },
+    {
+      "id": "display-doctor.bit_depth_reduced",
+      "feature_id": "display-doctor",
+      "condition": "display.bits_per_color < display.max_bits_per_color",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.display-doctor.bit_depth_reduced",
+        "evidence": [
+          "display.bits_per_color",
+          "display.max_bits_per_color"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.display.bandwidth"
+      }
+    },
+    {
+      "id": "display-doctor.vrr_off",
+      "feature_id": "display-doctor",
+      "condition": "display.vrr_supported && !display.vrr_enabled",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.display-doctor.vrr_off",
+        "evidence": [
+          "display.vrr_supported",
+          "display.vrr_enabled"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.display.enable_vrr"
+      }
+    }
+  ]
+}

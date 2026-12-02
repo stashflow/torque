@@ -360,6 +360,8 @@ fn forbidden<W: ContractWorld>(req: &ChangeRequest) -> Result<(), String> {
     let before = h.world.observe();
     let n = h.engine.journal().records().len();
     let r = h.apply(req, None);
+    // Refused, or a no-op (already in that state): either way nothing may
+    // change. The Never-list policy runs before the no-op shortcut.
     ensure(
         matches!(
             r,
@@ -367,6 +369,7 @@ fn forbidden<W: ContractWorld>(req: &ChangeRequest) -> Result<(), String> {
                 | EngineError::Precondition(_)
                 | EngineError::TierDenied(_)
                 | EngineError::Actuator(_))
+                | Ok(ApplyOutcome::AlreadyInState)
         ),
         || format!("forbidden change was not refused: {r:?}"),
     )?;

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "pack_id": "memory-mentor",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "memory-mentor.low_capacity",
+      "feature_id": "memory-mentor",
+      "condition": "memory.total_gb < 16",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.memory-mentor.low_capacity",
+        "evidence": [
+          "memory.total_gb"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.memory.capacity"
+      }
+    },
+    {
+      "id": "memory-mentor.commit_pressure",
+      "feature_id": "memory-mentor",
+      "condition": "memory.commit_percent > 90",
+      "finding": {
+        "severity": "warning",
+        "why_key": "finding.memory-mentor.commit_pressure",
+        "evidence": [
+          "memory.commit_percent"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.memory.close_apps"
+      }
+    },
+    {
+      "id": "memory-mentor.pagefile_off",
+      "feature_id": "memory-mentor",
+      "condition": "memory.pagefile_disabled",
+      "finding": {
+        "severity": "warning",
+        "why_key": "finding.memory-mentor.pagefile_off",
+        "evidence": [
+          "memory.pagefile_disabled"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.memory.pagefile"
+      }
+    }
+  ]
+}

@@ -324,15 +324,18 @@ impl<S: Storage> Engine<S> {
             .map_err(EngineError::Actuator)?;
         torque_policy::check(&description, actuator.tier().as_policy_tier())
             .map_err(EngineError::PolicyViolation)?;
-        actuator
-            .preconditions(&req.target, &req.intended, ctx)
-            .map_err(EngineError::Precondition)?;
+        // Already in the intended state: nothing changes, so actuator
+        // preconditions (which validate a change) do not apply. Policy and
+        // tier checks above still ran.
         let prior = actuator
             .snapshot(&req.target)
             .map_err(EngineError::Actuator)?;
         if prior == req.intended {
             return Ok(ApplyOutcome::AlreadyInState);
         }
+        actuator
+            .preconditions(&req.target, &req.intended, ctx)
+            .map_err(EngineError::Precondition)?;
         let verifier = actuator.verifier().to_owned();
 
         // A6.1: durable write-ahead record before any change.

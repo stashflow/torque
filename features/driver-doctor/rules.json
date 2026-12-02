@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "driver-doctor",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "driver-doctor.old_driver",
+      "feature_id": "driver-doctor",
+      "condition": "gpu.driver_age_days > 365",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.driver-doctor.old_driver",
+        "evidence": [
+          "gpu.driver_age_days"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.driver.vendor_page"
+      }
+    }
+  ]
+}

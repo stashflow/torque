@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "pack_id": "launch-sentinel",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "launch-sentinel.low_disk",
+      "feature_id": "launch-sentinel",
+      "condition": "storage.system_free_gb < 20",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.launch-sentinel.low_disk",
+        "evidence": [
+          "storage.system_free_gb"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.launch.free_space"
+      }
+    },
+    {
+      "id": "launch-sentinel.pending_reboot",
+      "feature_id": "launch-sentinel",
+      "condition": "system.pending_reboot",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.launch-sentinel.pending_reboot",
+        "evidence": [
+          "system.pending_reboot"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.launch.reboot_first"
+      }
+    },
+    {
+      "id": "launch-sentinel.on_battery",
+      "feature_id": "launch-sentinel",
+      "condition": "!power.on_ac",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.launch-sentinel.on_battery",
+        "evidence": [
+          "power.on_ac"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.launch.plug_in"
+      }
+    },
+    {
+      "id": "launch-sentinel.power_saver",
+      "feature_id": "launch-sentinel",
+      "condition": "power.scheme == \"power_saver\"",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.launch-sentinel.power_saver",
+        "evidence": [
+          "power.scheme"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.launch.power_plan"
+      }
+    }
+  ]
+}

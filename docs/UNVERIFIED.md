@@ -65,6 +65,11 @@ entry names the feature it gates; gated features stay disabled.
 | U-P9-3 | Probes producing Cause Finder signals (shader-compile, disk stall, DPC/ISR, throttling, background process start) and the Event Log reader: not written; the analysis is pure over supplied signals. | ETW provider docs (P11). | Real-hardware cause attribution. | open |
 | U-P9-4 | Export scrubber patterns (user/home paths, e-mail, IPv4, MAC, listed keys) are a defensive set, not proven complete; IPv6 and free-text names are not detected. | Privacy review (P8). | Rig Report / support bundle privacy. | open |
 
+| U-P10-1 | Probes for the P10 rule-pack facts (disk free, pending reboot, display bit depth/VRR, storage type/TRIM, memory commit/pagefile, GPU/CPU temperature and limits, driver age, mouse polling, USB selective suspend, maintenance schedule) are not written; their checks report undetermined. Rule thresholds (e.g. 20 GB, 10%, 16 GB, 365 days, 500 Hz) are heuristics in data, not measurements. | Microsoft/vendor docs per fact; LAB-HK-1. | Every P10 doctor finding on real hardware. | open |
+| U-P10-2 | Steam `appmanifest` field names (`appid`, `name`, `installdir`) and Epic `.item` fields (`AppName`, `DisplayName`, `InstallLocation`, `LaunchExecutable`), from memory. | LAB-HK-1 step 3 (real manifests). | Library Radar. | open |
+| U-P10-3 | Run-key *enumeration* for Startup Steward's list view needs a Platform method (RegEnumValueW) not yet written; the actuator itself is done (documented Run key paths verified on Microsoft Learn in P10). | Microsoft docs; LAB-HK-1 step 1. | Startup Steward UI list. | open |
+| U-P10-4 | Uninstall `InstallDate` format is not documented (Microsoft Learn read in P10); App Radar sorts by it only when it parses as YYYYMMDD. | Owner's real entries. | App Radar ordering. | open |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

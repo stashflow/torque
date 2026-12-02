@@ -49,7 +49,7 @@ impl RegistryValueActuator {
         })
     }
 
-    fn decode(s: &StateSnapshot) -> Result<Option<RegValue>, ActuatorError> {
+    pub fn decode(s: &StateSnapshot) -> Result<Option<RegValue>, ActuatorError> {
         match s.0.get("present").and_then(Value::as_bool) {
             Some(false) => Ok(None),
             Some(true) => serde_json::from_value(s.0.get("value").cloned().unwrap_or(Value::Null))
@@ -513,6 +513,114 @@ impl Actuator for CpuSetsActuator {
         self.platform
             .lock()
             .process_set_cpu_sets(pid, &Self::sets(intended)?)
+            .map_err(plat)
+    }
+    fn revert(&mut self, t: &Target, prior: &StateSnapshot) -> Result<(), ActuatorError> {
+        self.apply(t, prior)
+    }
+}
+
+// ------------------------------------------------------------ startup.run_entry
+
+/// Startup Steward: reversibly disable one startup program by removing its
+/// value from a documented Run key (Microsoft Learn, "Run and RunOnce
+/// Registry Keys": HKCU/HKLM `Software\Microsoft\Windows\CurrentVersion\Run`).
+/// RunOnce entries are transient by design and never touched. Revert writes
+/// the exact prior data back. State as `RegistryValueActuator`.
+#[derive(Debug, Clone)]
+pub struct StartupEntryActuator {
+    pub platform: SharedPlatform,
+}
+
+pub const RUN_KEY_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
+
+impl StartupEntryActuator {
+    pub const ID: &'static str = "startup.run_entry";
+
+    pub fn target(hive: crate::platform::Hive, name: &str) -> Target {
+        Target(
+            RegKey {
+                hive,
+                path: RUN_KEY_PATH.into(),
+                value_name: name.into(),
+            }
+            .to_target(),
+        )
+    }
+
+    fn key(t: &Target) -> Result<RegKey, ActuatorError> {
+        let k = RegKey::parse_target(&t.0).ok_or_else(|| ActuatorError::BadTarget(t.0.clone()))?;
+        if !k.path.eq_ignore_ascii_case(RUN_KEY_PATH) || k.value_name.trim().is_empty() {
+            return Err(ActuatorError::BadTarget(format!(
+                "{} is not a value under a documented Run key",
+                t.0
+            )));
+        }
+        Ok(k)
+    }
+}
+
+impl Actuator for StartupEntryActuator {
+    fn id(&self) -> &'static str {
+        Self::ID
+    }
+    fn tier(&self) -> Tier {
+        Tier::Safe
+    }
+    fn risk(&self) -> RiskClass {
+        RiskClass::R1
+    }
+    fn required_capabilities(&self) -> Vec<Capability> {
+        Vec::new()
+    }
+    fn describe(&self, t: &Target, _: &StateSnapshot) -> Result<ActionDescriptor, ActuatorError> {
+        let k = Self::key(t)?;
+        // Screen both the key path and the entry name (e.g. a security
+        // product's tray entry) through the policy engine.
+        Ok(descriptor(ActionClass::RegistryValue {
+            path: format!("{}::{}", k.to_target(), k.value_name),
+        }))
+    }
+    fn preconditions(
+        &self,
+        t: &Target,
+        intended: &StateSnapshot,
+        _: &ActuationContext<'_>,
+    ) -> Result<(), String> {
+        let k = Self::key(t).map_err(|e| e.to_string())?;
+        if RegistryValueActuator::decode(intended)
+            .map_err(|e| e.to_string())?
+            .is_some()
+        {
+            return Err("Startup Steward only disables entries; re-enabling is revert".into());
+        }
+        if self
+            .platform
+            .lock()
+            .registry_get(&k)
+            .map_err(|e| e.to_string())?
+            .is_none()
+        {
+            return Err("no such startup entry".into());
+        }
+        Ok(())
+    }
+    fn snapshot(&self, t: &Target) -> Result<StateSnapshot, ActuatorError> {
+        let k = Self::key(t)?;
+        Ok(RegistryValueActuator::encode(
+            self.platform
+                .lock()
+                .registry_get(&k)
+                .map_err(plat)?
+                .as_ref(),
+        ))
+    }
+    fn apply(&mut self, t: &Target, intended: &StateSnapshot) -> Result<(), ActuatorError> {
+        let k = Self::key(t)?;
+        let v = RegistryValueActuator::decode(intended)?;
+        self.platform
+            .lock()
+            .registry_set(&k, v.as_ref())
             .map_err(plat)
     }
     fn revert(&mut self, t: &Target, prior: &StateSnapshot) -> Result<(), ActuatorError> {

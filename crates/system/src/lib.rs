@@ -13,6 +13,7 @@ pub mod actuators;
 pub mod catalog;
 pub mod classifier;
 pub mod platform;
+pub mod playlists;
 pub mod quiet;
 pub mod rig_doctor;
 #[cfg(windows)]

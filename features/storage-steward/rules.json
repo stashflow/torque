@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "pack_id": "storage-steward",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "storage-steward.game_drive_low",
+      "feature_id": "storage-steward",
+      "condition": "storage.game_drive_free_pct < 10",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.storage-steward.game_drive_low",
+        "evidence": [
+          "storage.game_drive_free_pct"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.storage.free_space"
+      }
+    },
+    {
+      "id": "storage-steward.game_on_hdd",
+      "feature_id": "storage-steward",
+      "condition": "storage.game_drive_is_rotational",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.storage-steward.game_on_hdd",
+        "evidence": [
+          "storage.game_drive_is_rotational"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.storage.ssd_for_games"
+      }
+    },
+    {
+      "id": "storage-steward.trim_off",
+      "feature_id": "storage-steward",
+      "condition": "storage.trim_enabled == false",
+      "finding": {
+        "severity": "advisory",
+        "why_key": "finding.storage-steward.trim_off",
+        "evidence": [
+          "storage.trim_enabled"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.storage.trim"
+      }
+    }
+  ]
+}

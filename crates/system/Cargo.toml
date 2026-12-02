@@ -16,6 +16,7 @@ torque-capability.workspace = true
 torque-policy.workspace = true
 torque-profiles.workspace = true
 torque-rules.workspace = true
+torque-journal.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows = { workspace = true }

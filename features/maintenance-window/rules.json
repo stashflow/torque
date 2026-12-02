@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pack_id": "maintenance-window",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "maintenance-window.overlaps_gaming",
+      "feature_id": "maintenance-window",
+      "condition": "maintenance.overlaps_gaming_hours",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.maintenance-window.overlaps_gaming",
+        "evidence": [
+          "maintenance.overlaps_gaming_hours"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.maintenance.control_panel"
+      }
+    }
+  ]
+}

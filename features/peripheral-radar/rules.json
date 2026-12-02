@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "pack_id": "peripheral-radar",
+  "pack_version": 1,
+  "rules": [
+    {
+      "id": "peripheral-radar.low_polling",
+      "feature_id": "peripheral-radar",
+      "condition": "mouse.polling_hz < 500",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.peripheral-radar.low_polling",
+        "evidence": [
+          "mouse.polling_hz"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.peripheral.polling"
+      }
+    },
+    {
+      "id": "peripheral-radar.usb_suspend",
+      "feature_id": "peripheral-radar",
+      "condition": "usb.selective_suspend_enabled",
+      "finding": {
+        "severity": "info",
+        "why_key": "finding.peripheral-radar.usb_suspend",
+        "evidence": [
+          "usb.selective_suspend_enabled"
+        ],
+        "claims_allowed": [
+          "diagnostic_only"
+        ]
+      },
+      "action": {
+        "kind": "advise",
+        "advice_key": "advice.peripheral.usb_power"
+      }
+    }
+  ]
+}
