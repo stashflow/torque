@@ -70,6 +70,11 @@ entry names the feature it gates; gated features stay disabled.
 | U-P10-3 | Run-key *enumeration* for Startup Steward's list view needs a Platform method (RegEnumValueW) not yet written; the actuator itself is done (documented Run key paths verified on Microsoft Learn in P10). | Microsoft docs; LAB-HK-1 step 1. | Startup Steward UI list. | open |
 | U-P10-4 | Uninstall `InstallDate` format is not documented (Microsoft Learn read in P10); App Radar sorts by it only when it parses as YYYYMMDD. | Owner's real entries. | App Radar ordering. | open |
 
+| U-P5-1 | Stripe details taken from the fetcher's page summary rather than verbatim text (v1/v0 semantics, signed-payload construction, 5-minute library tolerance). Header format, raw-body requirement, duplicate handling and event names were verbatim. | Re-read docs.stripe.com/webhooks; Stripe test-mode delivery (F2.7). | Webhook verification. | partially verified |
+| U-P5-2 | Stripe object fields used (`payment_intent`, `payment_status`, `customer_details.email`, `amount`, `amount_refunded`), from memory. | Stripe API reference; a test-mode event. | License creation and refund handling. | open |
+| U-P5-3 | Dockerfile / docker-compose / CI Postgres service: written, never built or run. The Postgres store itself is integration-tested against PostgreSQL 16.15 here. | First container build; first CI run. | Deployment. | open |
+| U-P5-4 | Config values: k-anonymity k, Rig Ladder minimum machines and quality tolerance have no defaults in production (main.ts requires them); test values are placeholders. | Owner/privacy review. | Telemetry release and equivalence claims. | open (owner) |
+
 Values that are **intentionally** `unset` (not unverified facts but missing
 data) live in profile packs with `status: unset`, e.g. the example UE settings
 path in `fixtures/profile-pack/test-vector-1/pack.json`.

@@ -1,0 +1,6 @@
+{
+  "WARNING": "TEST-ONLY key with a published seed.",
+  "key_id": "license-test-only",
+  "public_key_hex": "2543b92ff1095511476adc8369db6ddc933665a11978dda1404ee1066ca9559d",
+  "device_hash": "abababababababababababababababababababababababababababababababab"
+}

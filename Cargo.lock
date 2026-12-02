@@ -775,6 +775,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "torque-license"
+version = "0.0.1"
+dependencies = [
+ "ed25519-dalek",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "torque-signing",
+]
+
+[[package]]
 name = "torque-policy"
 version = "0.0.1"
 dependencies = [

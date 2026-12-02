@@ -1,0 +1,19 @@
+# Local development only. Written, not run (U-P5-3).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: torque
+      POSTGRES_PASSWORD: dev-only-password
+      POSTGRES_DB: torque
+  api:
+    build: .
+    depends_on: [db]
+    environment:
+      DATABASE_URL: postgres://torque:dev-only-password@db:5432/torque
+      STRIPE_WEBHOOK_SECRET: whsec_dev_only
+      TORQUE_K_ANONYMITY: "10"
+      TORQUE_LADDER_QUALITY_TOLERANCE: "0.02"
+      TORQUE_SIGNING_KEY_ID: dev
+      TORQUE_SIGNING_KEY_FILE: /run/secrets/dev-signing-key.pem
+    ports: ["8080:8080"]

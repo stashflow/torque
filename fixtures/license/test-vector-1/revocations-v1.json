@@ -1,0 +1,9 @@
+{
+  "payload_hex": "7b22666f726d6174223a22746f727175652d7265766f636174696f6e2d7631222c2276657273696f6e223a312c227265766f6b65645f6c6963656e73655f696473223a5b5d7d",
+  "signature": {
+    "format": "torque-pack-sig-v1",
+    "algorithm": "ed25519",
+    "key_id": "license-test-only",
+    "signature_hex": "965287be55572fa8e00cc2fdb5bd18e41d5b9ec7093014f024fbbca928764f48a1cd9caa7903f47d37d55d341e529c88bda64945f69346200dc5cb9e8e4be601"
+  }
+}

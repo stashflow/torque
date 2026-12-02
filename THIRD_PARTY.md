@@ -61,6 +61,8 @@ acceptable because it parses only manifests that ship inside the product).
 | Name | Version | Use | License (declared) | Evidence | Mode | Ships in product |
 |---|---|---|---|---|---|---|
 | `typescript` | 7.0.2 | Type checking (dev only) | Apache-2.0 | declared in package.json of the installed package | LINK | no |
+| `pg` | 8.23.1 | Postgres client for the cloud store (transitive: pg-pool, pg-protocol, pg-types, pgpass, postgres-*, split2, xtend; MIT/ISC) | MIT | declared in installed package.json; integration-tested against PostgreSQL 16.15 | LINK | cloud server |
+| `@types/pg` | 8.23.1 | Type definitions (dev only) | MIT | declared | LINK | no |
 | `@types/node` | 22.20.7 | Node type definitions (dev only) | MIT | declared | LINK | no |
 
 ## Native (C++)
